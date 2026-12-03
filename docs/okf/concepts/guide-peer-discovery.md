@@ -7,7 +7,7 @@ path: /guide/peer-discovery/
 updated: 2026-12-03
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-03T21:17:43.125Z"
+  generated_at: "2026-12-03T21:19:19.977Z"
 ---
 ---
 title: "Peer Discovery"
