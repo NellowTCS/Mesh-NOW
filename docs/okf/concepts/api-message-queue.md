@@ -4,10 +4,10 @@ title: "Message Queue"
 description: "FreeRTOS-based message queue for received messages."
 source: "https://nellowtcs.me/Mesh-NOW/docs/api/message-queue/"
 path: /api/message-queue/
-updated: 2026-11-10
+updated: 2026-12-03
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-11-10T22:42:41.656Z"
+  generated_at: "2026-12-03T21:05:38.300Z"
 ---
 ---
 title: "Message Queue"

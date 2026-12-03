@@ -4,10 +4,10 @@ title: "Core Concepts"
 description: "Architecture, node roles, and how Mesh-NOW works."
 source: "https://nellowtcs.me/Mesh-NOW/docs/getting-started/concepts/"
 path: /getting-started/concepts/
-updated: 2026-11-10
+updated: 2026-12-03
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-11-10T22:42:41.657Z"
+  generated_at: "2026-12-03T21:05:38.300Z"
 ---
 ---
 title: "Core Concepts"

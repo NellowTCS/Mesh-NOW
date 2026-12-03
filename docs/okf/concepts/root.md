@@ -4,10 +4,10 @@ title: Mesh-NOW
 description: "Lightweight mesh networking protocol for ESP32 using ESP-NOW."
 source: "https://nellowtcs.me/Mesh-NOW/docs/"
 path: /
-updated: 2026-11-10
+updated: 2026-12-03
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-11-10T22:42:41.670Z"
+  generated_at: "2026-12-03T21:05:38.304Z"
 ---
 ---
 title: "Mesh-NOW"

@@ -4,10 +4,10 @@ title: Installation
 description: "Set up ESP-IDF and integrate the Mesh-NOW library into your project."
 source: "https://nellowtcs.me/Mesh-NOW/docs/getting-started/installation/"
 path: /getting-started/installation/
-updated: 2026-11-10
+updated: 2026-12-03
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-11-10T22:42:41.658Z"
+  generated_at: "2026-12-03T21:05:38.301Z"
 ---
 ---
 title: "Installation"
