@@ -1,6 +1,6 @@
 {
   "name": "Mesh-NOW",
-  "version": "dev-20261206-051707",
+  "version": "dev-20261206-052530",
   "builds": [
     {
       "chipFamily": "ESP32",
