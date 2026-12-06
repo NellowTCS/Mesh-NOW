@@ -376,7 +376,40 @@
       return;
     }
 
-    // Copy Code Button
+    // Table Expand Button
+    const tableExpandBtn = e.target.closest('.table-expand-button');
+    if (tableExpandBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      openTableModal(tableExpandBtn);
+      return;
+    }
+
+    // Image Lightbox (Universal Modal)
+    const lightboxImg = e.target.closest('img.lightbox, .image-gallery img');
+    if (lightboxImg) {
+      e.preventDefault();
+      const src = lightboxImg.getAttribute('src');
+      let caption = lightboxImg.getAttribute('alt') || '';
+      const figure = lightboxImg.closest('figure');
+      if (figure) {
+        const figcaption = figure.querySelector('figcaption');
+        if (figcaption) {
+          caption = figcaption.textContent.trim();
+        }
+      }
+      const modalImg = document.createElement('img');
+      modalImg.src = src;
+      modalImg.alt = caption;
+      window.docmd.modal.open({
+        content: modalImg,
+        icon: 'image',
+        title: caption,
+        type: 'image'
+      });
+      return;
+    }
+
     // Copy Code Button
     const copyBtn = e.target.closest('.copy-code-button');
     if (copyBtn) {
@@ -646,6 +679,165 @@
     });
   }
 
+  // -------------------------------------------------------------------------
+  // Universal Modal System (window.docmd.modal)
+  // Reusable native <dialog> architecture for tables, images, and plugins.
+  // -------------------------------------------------------------------------
+  window.docmd = window.docmd || {};
+
+  let globalModalDialog = null;
+
+  const MODAL_ICONS = {
+    table: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path></svg>',
+    image: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg>',
+    code: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>'
+  };
+
+  function ensureUniversalModal() {
+    if (globalModalDialog && document.body.contains(globalModalDialog)) {
+      return globalModalDialog;
+    }
+    const dialog = document.createElement('dialog');
+    dialog.className = 'docmd-modal';
+    dialog.setAttribute('aria-modal', 'true');
+    dialog.innerHTML = [
+      '<div class="docmd-modal-header">',
+      '  <div class="docmd-modal-title">',
+      '    <span class="docmd-modal-icon" aria-hidden="true"></span>',
+      '    <span class="docmd-modal-title-text"></span>',
+      '  </div>',
+      '  <div class="docmd-modal-actions">',
+      '    <kbd class="docmd-modal-esc" aria-hidden="true">ESC</kbd>',
+      '    <button type="button" class="docmd-modal-close" aria-label="Close">',
+      '      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
+      '    </button>',
+      '  </div>',
+      '</div>',
+      '<div class="docmd-modal-body" tabindex="0"></div>'
+    ].join('\n');
+
+    // Light-dismiss on click outside the dialog box (Modern Web Guidance)
+    const isOutside = (ev, d) => {
+      const r = d.getBoundingClientRect();
+      return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (ev) => {
+      pressedOutside = isOutside(ev, dialog);
+    });
+    dialog.addEventListener('pointerup', (ev) => {
+      if (pressedOutside && isOutside(ev, dialog)) {
+        dialog.close();
+      }
+    });
+
+    dialog.querySelector('.docmd-modal-close').addEventListener('click', () => {
+      dialog.close();
+    });
+
+    document.body.appendChild(dialog);
+    globalModalDialog = dialog;
+    return dialog;
+  }
+
+  window.docmd.modal = {
+    open({ content, icon, title = '', type = 'generic' } = {}) {
+      const dialog = ensureUniversalModal();
+      dialog.setAttribute('data-modal-type', type);
+
+      const iconEl = dialog.querySelector('.docmd-modal-icon');
+      const titleTextEl = dialog.querySelector('.docmd-modal-title-text');
+      const bodyEl = dialog.querySelector('.docmd-modal-body');
+
+      const iconSvg = typeof icon === 'string' && MODAL_ICONS[icon] ? MODAL_ICONS[icon] : (icon || '');
+      iconEl.innerHTML = iconSvg;
+      iconEl.style.display = iconSvg ? 'inline-flex' : 'none';
+
+      titleTextEl.textContent = title ? title.trim() : '';
+
+      bodyEl.innerHTML = '';
+      if (typeof content === 'string') {
+        bodyEl.innerHTML = content;
+      } else if (content && content.nodeType) {
+        bodyEl.appendChild(content);
+      }
+
+      dialog.showModal();
+      bodyEl.scrollTop = 0;
+      bodyEl.scrollLeft = 0;
+    },
+    close() {
+      if (globalModalDialog && globalModalDialog.open) {
+        globalModalDialog.close();
+      }
+    },
+    isOpen() {
+      return !!(globalModalDialog && globalModalDialog.open);
+    }
+  };
+
+  function openTableModal(triggerBtn) {
+    const container = triggerBtn.closest('.docmd-table-container') || triggerBtn.closest('.table-wrapper');
+    if (!container) return;
+    const table = container.querySelector('table');
+    if (!table) return;
+
+    let title = '';
+    const caption = table.querySelector('caption');
+    if (caption && caption.textContent.trim()) {
+      title = caption.textContent.trim();
+    } else {
+      let prev = container.previousElementSibling;
+      while (prev) {
+        if (/^H[1-6]$/i.test(prev.tagName)) {
+          const clone = prev.cloneNode(true);
+          clone.querySelectorAll('.heading-anchor, svg, button, .threads-btn').forEach(el => el.remove());
+          title = clone.textContent.trim();
+          break;
+        }
+        prev = prev.previousElementSibling;
+      }
+    }
+
+    const clonedTable = table.cloneNode(true);
+    clonedTable.querySelectorAll('.table-expand-button').forEach(el => el.remove());
+
+    window.docmd.modal.open({
+      content: clonedTable,
+      icon: 'table',
+      title: title,
+      type: 'table'
+    });
+  }
+
+  function initializeTableExpand() {
+    document.querySelectorAll('.table-wrapper').forEach(wrapper => {
+      const parent = wrapper.parentElement;
+      if (parent && parent.classList.contains('docmd-table-container')) return;
+      const table = wrapper.querySelector('table');
+      if (!table) return;
+
+      const container = document.createElement('div');
+      container.className = 'docmd-table-container';
+      wrapper.parentNode.insertBefore(container, wrapper);
+      container.appendChild(wrapper);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'table-expand-button';
+      btn.setAttribute('aria-label', 'Expand');
+      btn.title = 'Expand';
+      btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
+      container.appendChild(btn);
+    });
+  }
+
+  function initializeImageLightbox() {
+    document.querySelectorAll('img.lightbox, .image-gallery img').forEach(img => {
+      img.style.cursor = 'zoom-in';
+    });
+  }
+
   function initializeHeroSliders() {
     document.querySelectorAll('.docmd-hero.hero-slider').forEach(hero => {
       const track = hero.querySelector('.hero-slider-track');
@@ -743,10 +935,35 @@
         asset.setAttribute('href', resolved);
       }
     });
+    // Same for body scripts, or the SPA script sync re-adds and re-runs them when the page depth changes.
+    document.querySelectorAll('body script[src]').forEach(script => {
+      const resolved = script.src;
+      if (resolved && resolved !== script.getAttribute('src')) {
+        script.setAttribute('src', resolved);
+      }
+    });
 
     let currentPath = window.location.pathname;
     const pageCache = new Map();
     let prefetchTimer = null;
+
+    function isSpaNavigable(url) {
+      if (!url) return false;
+      if (url.origin !== location.origin) return false;
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') return false;
+
+      // Bypass static non-HTML assets (e.g. .txt, .pdf, .json, .zip, .png, etc.)
+      const pathname = url.pathname.replace(/\/+$/, '');
+      const lastSegment = pathname.split('/').pop() || '';
+      const dotIndex = lastSegment.lastIndexOf('.');
+      if (dotIndex > 0) {
+        const ext = lastSegment.slice(dotIndex + 1).toLowerCase();
+        if (ext !== 'html' && ext !== 'htm') {
+          return false;
+        }
+      }
+      return true;
+    }
 
     // Intent-based Hover Prefetching
     document.addEventListener('mouseover', (e) => {
@@ -756,16 +973,16 @@
       const rel = link.getAttribute('rel') || '';
       if (rawTarget === '_blank' || rel.includes('noopener') || rel.includes('external') || link.hasAttribute('download') || link.hasAttribute('data-spa-ignore')) return;
 
-      const url = new URL(link.href).href;
-      if (new URL(url).origin !== location.origin) return;
-      if (pageCache.has(url)) return;
+      let parsedUrl;
+      try { parsedUrl = new URL(link.href); } catch { return; }
+      if (!isSpaNavigable(parsedUrl)) return;
+      if (pageCache.has(parsedUrl.href)) return;
 
       // Wait 65ms to ensure the user actually intends to click
       clearTimeout(prefetchTimer);
       prefetchTimer = setTimeout(() => {
         // Prefetch using hash-stripped URL - the fragment is never sent to the server
-        const prefetchUrl = new URL(link.href);
-        const prefetchFetchUrl = prefetchUrl.origin + prefetchUrl.pathname + prefetchUrl.search;
+        const prefetchFetchUrl = parsedUrl.origin + parsedUrl.pathname + parsedUrl.search;
         if (pageCache.has(prefetchFetchUrl)) return;
         pageCache.set(prefetchFetchUrl, fetch(prefetchFetchUrl).then(res => {
           if (!res.ok) throw new Error('Prefetch failed');
@@ -792,8 +1009,9 @@
       // toggle handler above only prevents default for dummy <span>s and
       // chevron clicks, so this branch is safe to fall through.
 
-      const url = new URL(link.href);
-      if (url.origin !== location.origin) return;
+      let url;
+      try { url = new URL(link.href); } catch { return; }
+      if (!isSpaNavigable(url)) return;
 
       // Same-page hash navigation: scroll to the target element smoothly
       // without a full SPA fetch. The browser's native behaviour doesn't
@@ -843,6 +1061,11 @@
         } else {
           const res = await fetch(fetchUrl);
           if (!res.ok) throw new Error('Fetch failed');
+          const contentType = (res.headers.get('content-type') || '').toLowerCase();
+          if (contentType && !contentType.includes('text/html')) {
+            window.location.assign(url);
+            return;
+          }
           data = { html: await res.text(), finalUrl: res.url };
           pageCache.set(fetchUrl, Promise.resolve(data));
         }
@@ -853,8 +1076,9 @@
         const parser = new DOMParser();
         const doc = parser.parseFromString(html, 'text/html');
 
-        // If target page is not SPA-compatible (e.g. noStyle), do a full redirect
-        if (doc.body.dataset.spaEnabled === 'false') {
+        // If target page is not SPA-compatible or lacks docmd content structure, do a full redirect
+        const hasDocmdContent = !!doc.querySelector('.main-content, .summer-content, .content-layout');
+        if (!hasDocmdContent || doc.body?.dataset.spaEnabled === 'false') {
           window.location.assign(url);
           return;
         }
@@ -863,14 +1087,59 @@
         currentPath = new URL(finalUrl).pathname;
         document.title = doc.title;
 
-        // Sync head inline scripts to update DOCMD_ROOT, DOCMD_BASE, etc.
+        // Sync head inline scripts to update DOCMD_ROOT, DOCMD_BASE, etc. without eval/new Function (CSP compliant)
         const inlineScripts = doc.head.querySelectorAll('script:not([src])');
         inlineScripts.forEach(script => {
-          if (script.textContent && script.textContent.includes('window.DOCMD_')) {
-            const fn = new Function(script.textContent);
-            try { fn(); } catch(e) { console.error(e); }
+          const text = script.textContent || '';
+          if (!text.includes('DOCMD_')) return;
+
+          // Parse root variable if present: var root = "...";
+          let parsedRoot = null;
+          const rootMatch = text.match(/var\s+root\s*=\s*["']([^"']*)["']/);
+          if (rootMatch) {
+            parsedRoot = rootMatch[1];
+            if (parsedRoot && !parsedRoot.endsWith('/')) parsedRoot += '/';
+            if (parsedRoot === '') parsedRoot = './';
+          }
+
+          // Match JSON objects e.g. window.DOCMD_I18N = { ... };
+          const jsonMatches = text.matchAll(/(?:window\.)?(DOCMD_[A-Z0-9_]+)\s*=\s*(\{[\s\S]*?\})\s*;/g);
+          for (const m of jsonMatches) {
+            try { window[m[1]] = JSON.parse(m[2]); } catch (_) { /* ignore */ }
+          }
+
+          // Match string assignments: window.DOCMD_VAR = "..." || './'; or '...' or root;
+          const strMatches = text.matchAll(/(?:window\.)?(DOCMD_[A-Z0-9_]+)\s*=\s*(?:["']([^"']*)["'](?:\s*\|\|\s*["']([^"']*)["'])?|([a-zA-Z0-9_]+))\s*;/g);
+          for (const m of strMatches) {
+            const varName = m[1];
+            if (varName in window && window[varName] && typeof window[varName] === 'object') continue;
+            let val = m[2];
+            if (val === undefined && m[4] === 'root' && parsedRoot !== null) {
+              val = parsedRoot;
+            } else if (val === '' && m[3] !== undefined) {
+              val = m[3];
+            }
+            if (val !== undefined) {
+              window[varName] = val;
+            }
           }
         });
+
+        // Also sync #docmd-locale-pages if present in target doc
+        const localeScript = doc.getElementById('docmd-locale-pages');
+        if (localeScript && localeScript.textContent) {
+          try {
+            window.DOCMD_LOCALE_PAGES = JSON.parse(localeScript.textContent);
+            let curLocaleEl = document.getElementById('docmd-locale-pages');
+            if (!curLocaleEl) {
+              curLocaleEl = document.createElement('script');
+              curLocaleEl.id = 'docmd-locale-pages';
+              curLocaleEl.type = 'application/json';
+              document.head.appendChild(curLocaleEl);
+            }
+            curLocaleEl.textContent = localeScript.textContent;
+          } catch (_) { /* ignore */ }
+        }
 
         // Re-resolve and apply theme based on new page configuration and user localStorage preference
         const localValue = localStorage.getItem('docmd-theme');
@@ -1092,6 +1361,8 @@
         });
 
         injectCopyButtons();
+        initializeTableExpand();
+        initializeImageLightbox();
         initializeScrollSpy();
         updateTocClass();
         initializeHeroSliders();
@@ -1224,6 +1495,8 @@
     });
 
     injectCopyButtons();
+    initializeTableExpand();
+    initializeImageLightbox();
     initializeScrollSpy();
     updateTocClass();
     initializeHeroSliders();

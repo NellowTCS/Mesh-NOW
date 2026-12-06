@@ -10,7 +10,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <meta name="generator" content="docmd v0.9.9">
+    <meta name="generator" content="docmd v0.10.2">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <script>
@@ -27,6 +27,21 @@
       window.DOCMD_LOCALE = "";
       window.DOCMD_DEFAULT_LOCALE = "";
     </script>
+    <style>
+      html {
+        visibility: hidden;
+      }
+    </style>
+    <title>Configuration - Mesh-NOW</title>
+    
+    
+
+    <link id="site-favicon" rel="icon" href="../../assets/favicon.ico?v=mxbeeotc">
+    <link rel="stylesheet" href="../../assets/css/docmd-main.css?v=mxbeeotc">
+    
+    <link rel="stylesheet" href="../../assets/css/docmd-highlight-light.css?v=mxbeeotc" id="hljs-light" >
+    <link rel="stylesheet" href="../../assets/css/docmd-highlight-dark.css?v=mxbeeotc" id="hljs-dark" disabled>
+    
     <script>/**
  * --------------------------------------------------------------------
  * docmd : the zero-config documentation engine.
@@ -93,25 +108,11 @@
     console.error('Theme init failed', e);
   }
 })();</script>
-    <style>
-      html {
-        visibility: hidden;
-      }
-    </style>
-    <title>Configuration - Mesh-NOW</title>
-    
-    
-
-    <link id="site-favicon" rel="icon" href="../../assets/favicon.ico?v=mxbecqhf">
-    <link rel="stylesheet" href="../../assets/css/docmd-main.css?v=mxbecqhf">
-    
-    <link rel="stylesheet" href="../../assets/css/docmd-highlight-light.css?v=mxbecqhf" id="hljs-light" >
-    <link rel="stylesheet" href="../../assets/css/docmd-highlight-dark.css?v=mxbecqhf" id="hljs-dark" disabled>
-    
     
 <meta name="description" content="All compile-time constants, tuning knobs, and runtime settings.">
 <link rel="canonical" href="https://nellowtcs.me/Mesh-NOW/docs/guide/configuration/">
 <meta property="og:title" content="Configuration - Mesh-NOW">
+<meta property="og:site_name" content="Mesh-NOW">
 <meta property="og:description" content="All compile-time constants, tuning knobs, and runtime settings.">
 <meta property="og:url" content="https://nellowtcs.me/Mesh-NOW/docs/guide/configuration/">
 <meta property="og:type" content="website">
@@ -119,16 +120,16 @@
 <meta name="twitter:title" content="Configuration - Mesh-NOW">
 <meta name="twitter:description" content="All compile-time constants, tuning knobs, and runtime settings.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mesh-NOW","item":"https://nellowtcs.me/Mesh-NOW/docs/"},{"@type":"ListItem","position":2,"name":"Guide"},{"@type":"ListItem","position":3,"name":"Configuration","item":"https://nellowtcs.me/Mesh-NOW/docs/guide/configuration/"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mesh-NOW","item":"https://nellowtcs.me/Mesh-NOW/docs/"},{"@type":"ListItem","position":2,"name":"Configuration","item":"https://nellowtcs.me/Mesh-NOW/docs/guide/configuration/"}]}
 </script>
 
 
 
 
-<link rel="stylesheet" href="../../assets/css/docmd-theme-ruby.css?v=mxbecqhf" >
-<link rel="stylesheet" href="../../assets/css/docmd-git.css?v=mxbecqhf" >
-<link rel="stylesheet" href="../../assets/css/docmd-openapi.css?v=mxbecqhf" >
-<link rel="stylesheet" href="../../assets/css/docmd-ai.css?v=mxbecqhf" >
+<link rel="stylesheet" href="../../assets/css/docmd-theme-ruby.css?v=mxbeeotc" >
+<link rel="stylesheet" href="../../assets/css/docmd-git.css?v=mxbeeotc" >
+<link rel="stylesheet" href="../../assets/css/docmd-openapi.css?v=mxbeeotc" >
+<link rel="stylesheet" href="../../assets/css/docmd-ai.css?v=mxbeeotc" >
 
     
     
@@ -1431,13 +1432,13 @@ uint8_t key[<span class="hljs-number">16</span>] <span class="hljs-operator">=</
 <h2 id="tuning-guide" class="docmd-heading"><a href="#tuning-guide" class="heading-anchor" aria-label="Permalink to this section"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2-icon lucide-link-2"><path d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8"/></svg></a>Tuning Guide</h2>
 <p>All of these are Kconfig options, set in <code>idf.py menuconfig</code> under the <code>Mesh-NOW</code> menu (or via <code>sdkconfig.defaults</code>).</p>
 <h3 id="tuning-guide-increase-range-higher-hop-limit" class="docmd-heading"><a href="#tuning-guide-increase-range-higher-hop-limit" class="heading-anchor" aria-label="Permalink to this section"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2-icon lucide-link-2"><path d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8"/></svg></a>Increase Range (Higher Hop Limit)</h3>
-<pre class="hljs"><code class="language-text">CONFIG_MESH_NOW_DEFAULT_ROUTE_TTL<span class="hljs-operator">=</span><span class="hljs-number">5</span>   <span class="hljs-comment"># 5 hops instead of 3</span>
+<pre><code class="language-text">CONFIG_MESH_NOW_DEFAULT_ROUTE_TTL=5   # 5 hops instead of 3
 </code></pre>
 <div class="docmd-container callout callout-warning"><div class="callout-title">Trade-off</div><div class="callout-content">
 <p>A higher hop limit reaches farther but costs airtime. Every hop re-broadcasts the message to all neighbors.</p>
 </div></div>
 <h3 id="tuning-guide-reduce-latency-faster-beacons" class="docmd-heading"><a href="#tuning-guide-reduce-latency-faster-beacons" class="heading-anchor" aria-label="Permalink to this section"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2-icon lucide-link-2"><path d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8"/></svg></a>Reduce Latency (Faster Beacons)</h3>
-<pre class="hljs"><code class="language-text">CONFIG_MESH_NOW_BEACON_INTERVAL_MS<span class="hljs-operator">=</span><span class="hljs-number">2000</span>   <span class="hljs-comment"># Beacon every 2 seconds</span>
+<pre><code class="language-text">CONFIG_MESH_NOW_BEACON_INTERVAL_MS=2000   # Beacon every 2 seconds
 </code></pre>
 <p>Faster beacons mean quicker peer discovery at the cost of more airtime.</p>
 <h3 id="tuning-guide-increase-capacity-more-peers" class="docmd-heading"><a href="#tuning-guide-increase-capacity-more-peers" class="heading-anchor" aria-label="Permalink to this section"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2-icon lucide-link-2"><path d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8"/></svg></a>Increase Capacity (More Peers)</h3>
@@ -1446,7 +1447,7 @@ uint8_t key[<span class="hljs-number">16</span>] <span class="hljs-operator">=</
 </code></pre>
 <p>Each peer entry uses ~32 bytes of RAM (address, activity flag, 8-byte timestamp, name). 40 peers use ~1280 bytes.</p>
 <h3 id="tuning-guide-increase-reliability-more-retries" class="docmd-heading"><a href="#tuning-guide-increase-reliability-more-retries" class="heading-anchor" aria-label="Permalink to this section"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2-icon lucide-link-2"><path d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8"/></svg></a>Increase Reliability (More Retries)</h3>
-<pre class="hljs"><code class="language-text">CONFIG_MESH_NOW_MAX_RETRIES<span class="hljs-operator">=</span><span class="hljs-number">5</span>   <span class="hljs-comment"># 5 retries instead of 3</span>
+<pre><code class="language-text">CONFIG_MESH_NOW_MAX_RETRIES=5   # 5 retries instead of 3
 </code></pre>
 <h3 id="tuning-guide-increase-throughput-larger-payload" class="docmd-heading"><a href="#tuning-guide-increase-throughput-larger-payload" class="heading-anchor" aria-label="Permalink to this section"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2-icon lucide-link-2"><path d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8"/></svg></a>Increase Throughput (Larger Payload)</h3>
 <div class="docmd-container callout callout-warning"><div class="callout-title">ESP-NOW Limit</div><div class="callout-content">
@@ -1900,17 +1901,17 @@ State Machine</a></div>
       </div>
       
       
-      <script>window.__DOCMD_VARIABLES__ = {"docmd":{"version":"0.9.9","buildTime":"2026-12-06T05:24:24.012Z","buildDate":"2026-12-06","buildYear":"2026","gitCommit":"9254535","gitBranch":"HEAD"},"DOCMD_VERSION":"0.9.9","BUILD_YEAR":"2026","BUILD_DATE":"2026-12-06","GIT_COMMIT":"9254535","GIT_BRANCH":"HEAD","git":{"commit":"9254535","branch":"HEAD"},"site":{"title":"Mesh-NOW","base":"/Mesh-NOW/docs/"},"page":{"title":"Configuration","slug":"/Mesh-NOW/docs/guide/configuration/","path":"guide/configuration/index.html"},"frontmatter":{"title":"Configuration","description":"All compile-time constants, tuning knobs, and runtime settings.","_git":{"lastUpdated":"2026-09-14T00:50:41.000Z","lastUpdatedTimestamp":1789347041000,"commits":[{"hash":"65662bf2432aa8a852635bf47d98cf940e5b5476","shortHash":"65662bf","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-14T00:50:41.000Z","timestamp":1789347041000,"message":"Docs","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"9393416a481427b95a44e32c9c568473c9ab5ce2","shortHash":"9393416","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-12T08:43:23.000Z","timestamp":1789202603000,"message":"Not-so-minor fixes","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"ee1df0d84aea30fddcb97316ace986d6867f18d0","shortHash":"ee1df0d","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-04T00:32:27.000Z","timestamp":1788481947000,"message":"More TODOs","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"0a0ed973bdc84e8a9df1f028fb55f387af633eeb","shortHash":"0a0ed97","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-03T15:52:41.000Z","timestamp":1788450761000,"message":"Docs update and mutex hardening","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"2aa5f34b696c8339d03ba865be442b274b3ea138","shortHash":"2aa5f34","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-08-21T00:46:28.000Z","timestamp":1787273188000,"message":"Docs and reorganization","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"}]}}};</script>
+      <script>window.__DOCMD_VARIABLES__ = {"docmd":{"version":"0.10.2","buildTime":"2026-12-06T05:25:55.162Z","buildDate":"2026-12-06","buildYear":"2026","gitCommit":"04a9b74","gitBranch":"HEAD"},"DOCMD_VERSION":"0.10.2","BUILD_YEAR":"2026","BUILD_DATE":"2026-12-06","GIT_COMMIT":"04a9b74","GIT_BRANCH":"HEAD","git":{"commit":"04a9b74","branch":"HEAD"},"site":{"title":"Mesh-NOW","base":"/Mesh-NOW/docs/"},"page":{"title":"Configuration","slug":"/Mesh-NOW/docs/guide/configuration/","path":"guide/configuration/index.html"},"frontmatter":{"title":"Configuration","description":"All compile-time constants, tuning knobs, and runtime settings.","_git":{"lastUpdated":"2026-09-14T00:50:41.000Z","lastUpdatedTimestamp":1789347041000,"commits":[{"hash":"65662bf2432aa8a852635bf47d98cf940e5b5476","shortHash":"65662bf","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-14T00:50:41.000Z","timestamp":1789347041000,"message":"Docs","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"9393416a481427b95a44e32c9c568473c9ab5ce2","shortHash":"9393416","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-12T08:43:23.000Z","timestamp":1789202603000,"message":"Not-so-minor fixes","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"ee1df0d84aea30fddcb97316ace986d6867f18d0","shortHash":"ee1df0d","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-04T00:32:27.000Z","timestamp":1788481947000,"message":"More TODOs","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"0a0ed973bdc84e8a9df1f028fb55f387af633eeb","shortHash":"0a0ed97","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-03T15:52:41.000Z","timestamp":1788450761000,"message":"Docs update and mutex hardening","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"2aa5f34b696c8339d03ba865be442b274b3ea138","shortHash":"2aa5f34","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-08-21T00:46:28.000Z","timestamp":1787273188000,"message":"Docs and reorganization","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"}]}}};</script>
       
-      <script src="../../assets/js/docmd-runtime.js?v=mxbecqhf"></script>
-      <script src="../../assets/js/docmd-main.js?v=mxbecqhf"></script>
+      <script src="../../assets/js/docmd-runtime.js?v=mxbeeotc"></script>
+      <script src="../../assets/js/docmd-main.js?v=mxbeeotc"></script>
       
-      <script src="../../assets/js/docmd-git.js?v=mxbecqhf"></script>
-      <script src="../../assets/js/docmd-image-lightbox.js?v=mxbecqhf" ></script>
-<script src="../../assets/js/vendor/minisearch.js?v=mxbecqhf" ></script>
-<script src="../../assets/js/docmd-search.js?v=mxbecqhf" ></script>
-<script src="../../assets/js/docmd-git.js?v=mxbecqhf" ></script>
-<script src="../../assets/js/docmd-ai.js?v=mxbecqhf" ></script>
+      <script src="../../assets/js/docmd-git.js?v=mxbeeotc"></script>
+      <script src="../../assets/js/docmd-image-lightbox.js?v=mxbeeotc" ></script>
+<script src="../../assets/js/vendor/minisearch.js?v=mxbeeotc" ></script>
+<script src="../../assets/js/docmd-search.js?v=mxbeeotc" ></script>
+<script src="../../assets/js/docmd-git.js?v=mxbeeotc" ></script>
+<script src="../../assets/js/docmd-ai.js?v=mxbeeotc" ></script>
 
   <!-- Search Modal (Injected by @docmd/plugin-search) -->
   <div id="docmd-search-modal" class="docmd-search-modal" style="display: none;" data-semantic="true" data-show-confidence="true" data-show-filters="true"

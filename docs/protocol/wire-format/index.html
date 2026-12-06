@@ -10,7 +10,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <meta name="generator" content="docmd v0.9.9">
+    <meta name="generator" content="docmd v0.10.2">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <script>
@@ -27,6 +27,21 @@
       window.DOCMD_LOCALE = "";
       window.DOCMD_DEFAULT_LOCALE = "";
     </script>
+    <style>
+      html {
+        visibility: hidden;
+      }
+    </style>
+    <title>Wire Format - Mesh-NOW</title>
+    
+    
+
+    <link id="site-favicon" rel="icon" href="../../assets/favicon.ico?v=mxbeeotc">
+    <link rel="stylesheet" href="../../assets/css/docmd-main.css?v=mxbeeotc">
+    
+    <link rel="stylesheet" href="../../assets/css/docmd-highlight-light.css?v=mxbeeotc" id="hljs-light" >
+    <link rel="stylesheet" href="../../assets/css/docmd-highlight-dark.css?v=mxbeeotc" id="hljs-dark" disabled>
+    
     <script>/**
  * --------------------------------------------------------------------
  * docmd : the zero-config documentation engine.
@@ -93,25 +108,11 @@
     console.error('Theme init failed', e);
   }
 })();</script>
-    <style>
-      html {
-        visibility: hidden;
-      }
-    </style>
-    <title>Wire Format - Mesh-NOW</title>
-    
-    
-
-    <link id="site-favicon" rel="icon" href="../../assets/favicon.ico?v=mxbecqhf">
-    <link rel="stylesheet" href="../../assets/css/docmd-main.css?v=mxbecqhf">
-    
-    <link rel="stylesheet" href="../../assets/css/docmd-highlight-light.css?v=mxbecqhf" id="hljs-light" >
-    <link rel="stylesheet" href="../../assets/css/docmd-highlight-dark.css?v=mxbecqhf" id="hljs-dark" disabled>
-    
     
 <meta name="description" content="Binary frame layout, field sizes, byte order, and encoding specification.">
 <link rel="canonical" href="https://nellowtcs.me/Mesh-NOW/docs/protocol/wire-format/">
 <meta property="og:title" content="Wire Format - Mesh-NOW">
+<meta property="og:site_name" content="Mesh-NOW">
 <meta property="og:description" content="Binary frame layout, field sizes, byte order, and encoding specification.">
 <meta property="og:url" content="https://nellowtcs.me/Mesh-NOW/docs/protocol/wire-format/">
 <meta property="og:type" content="website">
@@ -119,16 +120,16 @@
 <meta name="twitter:title" content="Wire Format - Mesh-NOW">
 <meta name="twitter:description" content="Binary frame layout, field sizes, byte order, and encoding specification.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mesh-NOW","item":"https://nellowtcs.me/Mesh-NOW/docs/"},{"@type":"ListItem","position":2,"name":"Protocol"},{"@type":"ListItem","position":3,"name":"Wire Format","item":"https://nellowtcs.me/Mesh-NOW/docs/protocol/wire-format/"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mesh-NOW","item":"https://nellowtcs.me/Mesh-NOW/docs/"},{"@type":"ListItem","position":2,"name":"Wire Format","item":"https://nellowtcs.me/Mesh-NOW/docs/protocol/wire-format/"}]}
 </script>
 
 
 
 
-<link rel="stylesheet" href="../../assets/css/docmd-theme-ruby.css?v=mxbecqhf" >
-<link rel="stylesheet" href="../../assets/css/docmd-git.css?v=mxbecqhf" >
-<link rel="stylesheet" href="../../assets/css/docmd-openapi.css?v=mxbecqhf" >
-<link rel="stylesheet" href="../../assets/css/docmd-ai.css?v=mxbecqhf" >
+<link rel="stylesheet" href="../../assets/css/docmd-theme-ruby.css?v=mxbeeotc" >
+<link rel="stylesheet" href="../../assets/css/docmd-git.css?v=mxbeeotc" >
+<link rel="stylesheet" href="../../assets/css/docmd-openapi.css?v=mxbeeotc" >
+<link rel="stylesheet" href="../../assets/css/docmd-ai.css?v=mxbeeotc" >
 
     
     
@@ -1256,22 +1257,22 @@
                 <p>Mesh-NOW messages travel as binary frames over ESP-NOW. The wire format uses MessagePack serialization with optional AES-128-GCM encryption.</p>
 <p>The canonical protocol specification is <a href="../../mesh_now.ksy"><code>mesh_now.ksy</code></a> at the repository root.</p>
 <h2 id="frame-layout" class="docmd-heading"><a href="#frame-layout" class="heading-anchor" aria-label="Permalink to this section"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2-icon lucide-link-2"><path d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8"/></svg></a>Frame Layout</h2>
-<pre class="hljs"><code class="language-text">Offset  Size    Field
-<span class="hljs-operator">------</span>  <span class="hljs-operator">------</span>  <span class="hljs-operator">-----</span>
-<span class="hljs-number">0</span>       <span class="hljs-number">2</span>       <span class="hljs-title function_">magic</span> (<span class="hljs-number">0x4d</span> <span class="hljs-number">0x4e</span>)
-<span class="hljs-number">2</span>       <span class="hljs-number">1</span>       <span class="hljs-title function_">version</span> (<span class="hljs-number">1</span>)
-<span class="hljs-number">3</span>       <span class="hljs-number">1</span>       flags
-<span class="hljs-number">4</span>       <span class="hljs-number">1</span>       msg_type
-<span class="hljs-number">5</span>       <span class="hljs-number">1</span>       group_id
-<span class="hljs-number">6</span>       <span class="hljs-number">1</span>       hop_limit
-<span class="hljs-number">7</span>       <span class="hljs-number">1</span>       hop_count
-<span class="hljs-number">8</span>       <span class="hljs-number">4</span>       <span class="hljs-title function_">message_id</span> (LE)
-<span class="hljs-number">12</span>      <span class="hljs-number">4</span>       <span class="hljs-title function_">reply_to</span> (LE)
-<span class="hljs-number">16</span>      <span class="hljs-number">6</span>       sender_mac
-<span class="hljs-number">22</span>      <span class="hljs-number">6</span>       target_mac
-<span class="hljs-number">28</span>      <span class="hljs-number">4</span>       <span class="hljs-title function_">timestamp</span> (LE)
-<span class="hljs-number">32</span>      ...     <span class="hljs-title function_">payload</span> (MessagePack or encrypted)
-<span class="hljs-operator">------</span>  <span class="hljs-operator">------</span>  <span class="hljs-operator">-----</span>
+<pre><code class="language-text">Offset  Size    Field
+------  ------  -----
+0       2       magic (0x4d 0x4e)
+2       1       version (1)
+3       1       flags
+4       1       msg_type
+5       1       group_id
+6       1       hop_limit
+7       1       hop_count
+8       4       message_id (LE)
+12      4       reply_to (LE)
+16      6       sender_mac
+22      6       target_mac
+28      4       timestamp (LE)
+32      ...     payload (MessagePack or encrypted)
+------  ------  -----
 </code></pre>
 <p>The header is always 32 bytes. The payload follows immediately after.</p>
 <h2 id="field-encoding" class="docmd-heading"><a href="#field-encoding" class="heading-anchor" aria-label="Permalink to this section"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2-icon lucide-link-2"><path d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8"/></svg></a>Field Encoding</h2>
@@ -1282,10 +1283,10 @@
 <p>Protocol version. Currently <code>1</code>.</p>
 <h3 id="field-encoding-flags-1-byte" class="docmd-heading"><a href="#field-encoding-flags-1-byte" class="heading-anchor" aria-label="Permalink to this section"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2-icon lucide-link-2"><path d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8"/></svg></a><code>flags</code> (1 byte)</h3>
 <p>Bitfield encoding:</p>
-<pre class="hljs"><code class="language-text">Bit <span class="hljs-number">0</span> (<span class="hljs-number">0x01</span>)<span class="hljs-operator">:</span> MSG_FLAG_REQUIRES_ACK
-Bit <span class="hljs-number">1</span> (<span class="hljs-number">0x02</span>)<span class="hljs-operator">:</span> MSG_FLAG_ENCRYPTED
-Bit <span class="hljs-number">2</span> (<span class="hljs-number">0x04</span>)<span class="hljs-operator">:</span> MSG_FLAG_HAS_NODE_NAME
-Bits <span class="hljs-number">3</span><span class="hljs-operator">-</span><span class="hljs-number">7</span><span class="hljs-operator">:</span>     <span class="hljs-title function_">Reserved</span> (must be <span class="hljs-number">0</span>)
+<pre><code class="language-text">Bit 0 (0x01): MSG_FLAG_REQUIRES_ACK
+Bit 1 (0x02): MSG_FLAG_ENCRYPTED
+Bit 2 (0x04): MSG_FLAG_HAS_NODE_NAME
+Bits 3-7:     Reserved (must be 0)
 </code></pre>
 <h3 id="field-encoding-msgtype-1-byte" class="docmd-heading"><a href="#field-encoding-msgtype-1-byte" class="heading-anchor" aria-label="Permalink to this section"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2-icon lucide-link-2"><path d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8"/></svg></a><code>msg_type</code> (1 byte)</h3>
 <p>Message type identifier. Values 0-9 are defined.</p>
@@ -1375,11 +1376,11 @@ fields<span class="hljs-operator">:</span>
 </code></pre>
 <h2 id="payload-encrypted" class="docmd-heading"><a href="#payload-encrypted" class="heading-anchor" aria-label="Permalink to this section"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2-icon lucide-link-2"><path d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8"/></svg></a>Payload (encrypted)</h2>
 <p>When <code>MSG_FLAG_ENCRYPTED</code> is set, the payload contains:</p>
-<pre class="hljs"><code class="language-text">Offset  Size    Field
-<span class="hljs-operator">------</span>  <span class="hljs-operator">------</span>  <span class="hljs-operator">-----</span>
-<span class="hljs-number">0</span>       <span class="hljs-number">12</span>      <span class="hljs-title function_">nonce</span> (IV)
-<span class="hljs-number">12</span>      ...     <span class="hljs-title function_">ciphertext</span> (MessagePack<span class="hljs-operator">-</span>encoded plaintext)
-...     <span class="hljs-number">16</span>      AES<span class="hljs-operator">-</span>GCM auth tag
+<pre><code class="language-text">Offset  Size    Field
+------  ------  -----
+0       12      nonce (IV)
+12      ...     ciphertext (MessagePack-encoded plaintext)
+...     16      AES-GCM auth tag
 </code></pre>
 <h3 id="payload-encrypted-nonce-construction" class="docmd-heading"><a href="#payload-encrypted-nonce-construction" class="heading-anchor" aria-label="Permalink to this section"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2-icon lucide-link-2"><path d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8"/></svg></a>Nonce Construction</h3>
 <p>The 12-byte nonce is built from:</p>
@@ -1880,17 +1881,17 @@ State Machine</a></div>
       </div>
       
       
-      <script>window.__DOCMD_VARIABLES__ = {"docmd":{"version":"0.9.9","buildTime":"2026-12-06T05:24:24.012Z","buildDate":"2026-12-06","buildYear":"2026","gitCommit":"9254535","gitBranch":"HEAD"},"DOCMD_VERSION":"0.9.9","BUILD_YEAR":"2026","BUILD_DATE":"2026-12-06","GIT_COMMIT":"9254535","GIT_BRANCH":"HEAD","git":{"commit":"9254535","branch":"HEAD"},"site":{"title":"Mesh-NOW","base":"/Mesh-NOW/docs/"},"page":{"title":"Wire Format","slug":"/Mesh-NOW/docs/protocol/wire-format/","path":"protocol/wire-format/index.html"},"frontmatter":{"title":"Wire Format","description":"Binary frame layout, field sizes, byte order, and encoding specification.","_git":{"lastUpdated":"2026-09-14T00:50:41.000Z","lastUpdatedTimestamp":1789347041000,"commits":[{"hash":"65662bf2432aa8a852635bf47d98cf940e5b5476","shortHash":"65662bf","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-14T00:50:41.000Z","timestamp":1789347041000,"message":"Docs","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"9393416a481427b95a44e32c9c568473c9ab5ce2","shortHash":"9393416","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-12T08:43:23.000Z","timestamp":1789202603000,"message":"Not-so-minor fixes","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"ce56944ee975115f81af68055e843a1768815a6a","shortHash":"ce56944","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-03T06:02:41.000Z","timestamp":1788415361000,"message":"Refactor chat application to remove web server and integrate serial API AKA I MADE THEM NODES","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"f4d0cf3cdc3e96e679a9d7fcf7ae54e476c69705","shortHash":"f4d0cf3","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-08-22T21:47:10.000Z","timestamp":1787435230000,"message":"Revamp of protocol heheeeeeeeee","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"2aa5f34b696c8339d03ba865be442b274b3ea138","shortHash":"2aa5f34","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-08-21T00:46:28.000Z","timestamp":1787273188000,"message":"Docs and reorganization","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"}]}}};</script>
+      <script>window.__DOCMD_VARIABLES__ = {"docmd":{"version":"0.10.2","buildTime":"2026-12-06T05:25:55.162Z","buildDate":"2026-12-06","buildYear":"2026","gitCommit":"04a9b74","gitBranch":"HEAD"},"DOCMD_VERSION":"0.10.2","BUILD_YEAR":"2026","BUILD_DATE":"2026-12-06","GIT_COMMIT":"04a9b74","GIT_BRANCH":"HEAD","git":{"commit":"04a9b74","branch":"HEAD"},"site":{"title":"Mesh-NOW","base":"/Mesh-NOW/docs/"},"page":{"title":"Wire Format","slug":"/Mesh-NOW/docs/protocol/wire-format/","path":"protocol/wire-format/index.html"},"frontmatter":{"title":"Wire Format","description":"Binary frame layout, field sizes, byte order, and encoding specification.","_git":{"lastUpdated":"2026-09-14T00:50:41.000Z","lastUpdatedTimestamp":1789347041000,"commits":[{"hash":"65662bf2432aa8a852635bf47d98cf940e5b5476","shortHash":"65662bf","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-14T00:50:41.000Z","timestamp":1789347041000,"message":"Docs","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"9393416a481427b95a44e32c9c568473c9ab5ce2","shortHash":"9393416","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-12T08:43:23.000Z","timestamp":1789202603000,"message":"Not-so-minor fixes","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"ce56944ee975115f81af68055e843a1768815a6a","shortHash":"ce56944","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-03T06:02:41.000Z","timestamp":1788415361000,"message":"Refactor chat application to remove web server and integrate serial API AKA I MADE THEM NODES","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"f4d0cf3cdc3e96e679a9d7fcf7ae54e476c69705","shortHash":"f4d0cf3","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-08-22T21:47:10.000Z","timestamp":1787435230000,"message":"Revamp of protocol heheeeeeeeee","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"2aa5f34b696c8339d03ba865be442b274b3ea138","shortHash":"2aa5f34","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-08-21T00:46:28.000Z","timestamp":1787273188000,"message":"Docs and reorganization","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"}]}}};</script>
       
-      <script src="../../assets/js/docmd-runtime.js?v=mxbecqhf"></script>
-      <script src="../../assets/js/docmd-main.js?v=mxbecqhf"></script>
+      <script src="../../assets/js/docmd-runtime.js?v=mxbeeotc"></script>
+      <script src="../../assets/js/docmd-main.js?v=mxbeeotc"></script>
       
-      <script src="../../assets/js/docmd-git.js?v=mxbecqhf"></script>
-      <script src="../../assets/js/docmd-image-lightbox.js?v=mxbecqhf" ></script>
-<script src="../../assets/js/vendor/minisearch.js?v=mxbecqhf" ></script>
-<script src="../../assets/js/docmd-search.js?v=mxbecqhf" ></script>
-<script src="../../assets/js/docmd-git.js?v=mxbecqhf" ></script>
-<script src="../../assets/js/docmd-ai.js?v=mxbecqhf" ></script>
+      <script src="../../assets/js/docmd-git.js?v=mxbeeotc"></script>
+      <script src="../../assets/js/docmd-image-lightbox.js?v=mxbeeotc" ></script>
+<script src="../../assets/js/vendor/minisearch.js?v=mxbeeotc" ></script>
+<script src="../../assets/js/docmd-search.js?v=mxbeeotc" ></script>
+<script src="../../assets/js/docmd-git.js?v=mxbeeotc" ></script>
+<script src="../../assets/js/docmd-ai.js?v=mxbeeotc" ></script>
 
   <!-- Search Modal (Injected by @docmd/plugin-search) -->
   <div id="docmd-search-modal" class="docmd-search-modal" style="display: none;" data-semantic="true" data-show-confidence="true" data-show-filters="true"

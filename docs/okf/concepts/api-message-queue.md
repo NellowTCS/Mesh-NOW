@@ -7,7 +7,7 @@ path: /api/message-queue/
 updated: 2026-12-06
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-06T05:24:33.304Z"
+  generated_at: "2026-12-06T05:26:08.335Z"
 ---
 ---
 title: "Message Queue"
