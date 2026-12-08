@@ -7,7 +7,7 @@ path: /getting-started/installation/
 updated: 2026-12-08
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-08T08:02:29.141Z"
+  generated_at: "2026-12-08T08:26:13.248Z"
 ---
 ---
 title: "Installation"

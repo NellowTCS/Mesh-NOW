@@ -7,7 +7,7 @@ path: /guide/groups/
 updated: 2026-12-08
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-08T08:02:29.142Z"
+  generated_at: "2026-12-08T08:26:13.248Z"
 ---
 ---
 title: "Groups"
