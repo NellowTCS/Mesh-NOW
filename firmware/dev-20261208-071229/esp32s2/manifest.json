@@ -1,9 +1,9 @@
 {
   "name": "Mesh-NOW",
-  "version": "dev-20261206-100453",
+  "version": "dev-20261208-071229",
   "builds": [
     {
-      "chipFamily": "ESP32-C6",
+      "chipFamily": "ESP32-S2",
       "parts": [
         {
           "path": "bootloader.bin",
