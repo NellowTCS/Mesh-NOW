@@ -7,7 +7,7 @@ path: /getting-started/quickstart/
 updated: 2026-12-08
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-08T07:35:05.285Z"
+  generated_at: "2026-12-08T08:02:29.141Z"
 ---
 ---
 title: "Quick Start"
