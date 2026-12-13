@@ -10,7 +10,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <meta name="generator" content="docmd v0.10.2">
+    <meta name="generator" content="docmd v0.10.3">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <script>
@@ -27,21 +27,6 @@
       window.DOCMD_LOCALE = "";
       window.DOCMD_DEFAULT_LOCALE = "";
     </script>
-    <style>
-      html {
-        visibility: hidden;
-      }
-    </style>
-    <title>Message Queue - Mesh-NOW</title>
-    
-    
-
-    <link id="site-favicon" rel="icon" href="../../assets/favicon.ico?v=mxlonrk9">
-    <link rel="stylesheet" href="../../assets/css/docmd-main.css?v=mxlonrk9">
-    
-    <link rel="stylesheet" href="../../assets/css/docmd-highlight-light.css?v=mxlonrk9" id="hljs-light" >
-    <link rel="stylesheet" href="../../assets/css/docmd-highlight-dark.css?v=mxlonrk9" id="hljs-dark" disabled>
-    
     <script>/**
  * --------------------------------------------------------------------
  * docmd : the zero-config documentation engine.
@@ -85,21 +70,28 @@
       theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
-    // 2. Apply to Root
+    // 2. Apply to Root immediately (before any stylesheets load — zero FOUC)
     document.documentElement.setAttribute('data-theme', theme);
 
-    // 3. Highlight.js Toggle Strategy
-    var lightLink = document.getElementById('hljs-light');
-    var darkLink = document.getElementById('hljs-dark');
-
-    if (lightLink && darkLink) {
-      if (theme === 'dark') {
-        lightLink.disabled = true;
-        darkLink.disabled = false;
-      } else {
-        lightLink.disabled = false;
-        darkLink.disabled = true;
+    // 3. Highlight.js Toggle Strategy (works both before and after <link id="hljs-*"> is parsed)
+    function syncHljs() {
+      var lightLink = document.getElementById('hljs-light');
+      var darkLink = document.getElementById('hljs-dark');
+      if (lightLink && darkLink) {
+        if (theme === 'dark') {
+          lightLink.disabled = true;
+          darkLink.disabled = false;
+        } else {
+          lightLink.disabled = false;
+          darkLink.disabled = true;
+        }
+        return true;
       }
+      return false;
+    }
+
+    if (!syncHljs()) {
+      document.addEventListener('DOMContentLoaded', syncHljs, { once: true });
     }
 
     document.documentElement.style.visibility = "visible";
@@ -108,6 +100,16 @@
     console.error('Theme init failed', e);
   }
 })();</script>
+    <title>Message Queue - Mesh-NOW</title>
+    
+    
+
+    <link id="site-favicon" rel="icon" href="../../assets/favicon.ico?v=mxloyvhi">
+    <link rel="stylesheet" href="../../assets/css/docmd-main.css?v=mxloyvhi">
+    
+    <link rel="stylesheet" href="../../assets/css/docmd-highlight-light.css?v=mxloyvhi" id="hljs-light" >
+    <link rel="stylesheet" href="../../assets/css/docmd-highlight-dark.css?v=mxloyvhi" id="hljs-dark" disabled>
+    
     
 <meta name="description" content="FreeRTOS-based message queue for received messages.">
 <link rel="canonical" href="https://nellowtcs.me/Mesh-NOW/docs/api/message-queue/">
@@ -126,10 +128,9 @@
 
 
 
-<link rel="stylesheet" href="../../assets/css/docmd-theme-ruby.css?v=mxlonrk9" >
-<link rel="stylesheet" href="../../assets/css/docmd-git.css?v=mxlonrk9" >
-<link rel="stylesheet" href="../../assets/css/docmd-openapi.css?v=mxlonrk9" >
-<link rel="stylesheet" href="../../assets/css/docmd-ai.css?v=mxlonrk9" >
+<link rel="stylesheet" href="../../assets/css/docmd-theme-ruby.css?v=mxloyvhi">
+<link rel="stylesheet" href="../../assets/css/docmd-git.css?v=mxloyvhi">
+<link rel="stylesheet" href="../../assets/css/docmd-ai.css?v=mxloyvhi">
 
     
     
@@ -1189,7 +1190,7 @@
                             
                           </li>
                         
-                          <li class="breadcrumb-item active" aria-current=&quot;page&quot;>
+                          <li class="breadcrumb-item active" aria-current="page">
                             
                               <span>Message Queue</span>
                             
@@ -1780,18 +1781,16 @@ State Machine</a></div>
       </div>
       
       
-      <script>window.__DOCMD_VARIABLES__ = {"docmd":{"version":"0.10.2","buildTime":"2026-12-13T10:10:36.928Z","buildDate":"2026-12-13","buildYear":"2026","gitCommit":"ff42c6d","gitBranch":"HEAD"},"DOCMD_VERSION":"0.10.2","BUILD_YEAR":"2026","BUILD_DATE":"2026-12-13","GIT_COMMIT":"ff42c6d","GIT_BRANCH":"HEAD","git":{"commit":"ff42c6d","branch":"HEAD"},"site":{"title":"Mesh-NOW","base":"/Mesh-NOW/docs/"},"page":{"title":"Message Queue","slug":"/Mesh-NOW/docs/api/message-queue/","path":"api/message-queue/index.html"},"frontmatter":{"title":"Message Queue","description":"FreeRTOS-based message queue for received messages.","_git":{"lastUpdated":"2026-09-14T00:50:41.000Z","lastUpdatedTimestamp":1789347041000,"commits":[{"hash":"65662bf2432aa8a852635bf47d98cf940e5b5476","shortHash":"65662bf","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-14T00:50:41.000Z","timestamp":1789347041000,"message":"Docs","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"ba989c5e0bff62f843b508036f16e19192d5a610","shortHash":"ba989c5","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-08-22T23:08:38.000Z","timestamp":1787440118000,"message":"Move stuff around","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"2aa5f34b696c8339d03ba865be442b274b3ea138","shortHash":"2aa5f34","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-08-21T00:46:28.000Z","timestamp":1787273188000,"message":"Docs and reorganization","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"}]}}};</script>
+      <script>window.__DOCMD_VARIABLES__ = {"docmd":{"version":"0.10.3","buildTime":"2026-12-13T10:19:14.818Z","buildDate":"2026-12-13","buildYear":"2026","gitCommit":"d726e8f","gitBranch":"HEAD"},"DOCMD_VERSION":"0.10.3","BUILD_YEAR":"2026","BUILD_DATE":"2026-12-13","GIT_COMMIT":"d726e8f","GIT_BRANCH":"HEAD","git":{"commit":"d726e8f","branch":"HEAD"},"site":{"title":"Mesh-NOW","base":"/Mesh-NOW/docs/"},"page":{"title":"Message Queue","slug":"/Mesh-NOW/docs/api/message-queue/","path":"api/message-queue/index.html"},"frontmatter":{"title":"Message Queue","description":"FreeRTOS-based message queue for received messages.","_git":{"lastUpdated":"2026-09-14T00:50:41.000Z","lastUpdatedTimestamp":1789347041000,"commits":[{"hash":"65662bf2432aa8a852635bf47d98cf940e5b5476","shortHash":"65662bf","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-14T00:50:41.000Z","timestamp":1789347041000,"message":"Docs","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"ba989c5e0bff62f843b508036f16e19192d5a610","shortHash":"ba989c5","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-08-22T23:08:38.000Z","timestamp":1787440118000,"message":"Move stuff around","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"2aa5f34b696c8339d03ba865be442b274b3ea138","shortHash":"2aa5f34","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-08-21T00:46:28.000Z","timestamp":1787273188000,"message":"Docs and reorganization","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"}]}}};</script>
       
-      <script src="../../assets/js/docmd-runtime.js?v=mxlonrk9"></script>
-      <script src="../../assets/js/docmd-main.js?v=mxlonrk9"></script>
-      
-      <script src="../../assets/js/docmd-git.js?v=mxlonrk9"></script>
-      <script src="../../assets/js/docmd-image-lightbox.js?v=mxlonrk9" ></script>
-<script src="../../assets/js/vendor/minisearch.js?v=mxlonrk9" ></script>
-<script src="../../assets/js/docmd-search.js?v=mxlonrk9" ></script>
-<script src="../../assets/js/init-mermaid.js?v=mxlonrk9" ></script>
-<script src="../../assets/js/docmd-git.js?v=mxlonrk9" ></script>
-<script src="../../assets/js/docmd-ai.js?v=mxlonrk9" ></script>
+      <script src="../../assets/js/docmd-runtime.js?v=mxloyvhi" defer></script>
+      <script src="../../assets/js/docmd-main.js?v=mxloyvhi" defer></script>
+      <script src="../../assets/js/docmd-image-lightbox.js?v=mxloyvhi" defer></script>
+<script src="../../assets/js/vendor/minisearch.js?v=mxloyvhi" defer></script>
+<script src="../../assets/js/docmd-search.js?v=mxloyvhi" defer></script>
+<script src="../../assets/js/init-mermaid.js?v=mxloyvhi" type="module"></script>
+<script src="../../assets/js/docmd-git.js?v=mxloyvhi" defer></script>
+<script src="../../assets/js/docmd-ai.js?v=mxloyvhi" defer></script>
 
   <!-- Search Modal (Injected by @docmd/plugin-search) -->
   <div id="docmd-search-modal" class="docmd-search-modal" style="display: none;" data-semantic="true" data-show-confidence="true" data-show-filters="true"

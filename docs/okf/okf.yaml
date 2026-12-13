@@ -1,11 +1,11 @@
-okf_version: 0.10.2
+okf_version: 1.0.0
 bundle:
   name: mesh-now
   title: Mesh-NOW
   description: ""
   url: "https://nellowtcs.me/Mesh-NOW/docs"
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-13T10:10:53.793Z"
+  generated_at: "2026-12-13T10:19:24.755Z"
   default_type: concept
 stats:
   concepts: 16

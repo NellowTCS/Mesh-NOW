@@ -7,7 +7,7 @@ path: /guide/routing/
 updated: 2026-12-13
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-13T10:10:53.770Z"
+  generated_at: "2026-12-13T10:19:24.755Z"
 ---
 ---
 title: "Routing"
