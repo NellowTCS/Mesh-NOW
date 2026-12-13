@@ -4,10 +4,10 @@ title: "Mesh NOW API"
 description: "Complete C API reference for the mesh_now library."
 source: "https://nellowtcs.me/Mesh-NOW/docs/api/"
 path: /api/
-updated: 2026-12-08
+updated: 2026-12-13
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-08T08:26:13.218Z"
+  generated_at: "2026-12-13T10:10:53.764Z"
 ---
 ---
 title: "Mesh NOW API"
