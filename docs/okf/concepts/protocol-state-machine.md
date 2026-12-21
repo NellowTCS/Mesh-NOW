@@ -4,10 +4,10 @@ title: "State Machine"
 description: "Node lifecycle, message states, and peer states with Mermaid diagrams."
 source: "https://nellowtcs.me/Mesh-NOW/docs/protocol/state-machine/"
 path: /protocol/state-machine/
-updated: 2026-12-19
+updated: 2026-12-21
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-19T03:44:35.388Z"
+  generated_at: "2026-12-21T21:03:20.692Z"
 ---
 ---
 title: "State Machine"

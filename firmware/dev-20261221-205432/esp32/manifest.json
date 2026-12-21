@@ -1,13 +1,13 @@
 {
   "name": "Mesh-NOW",
-  "version": "dev-20261217-165132",
+  "version": "dev-20261221-205432",
   "builds": [
     {
-      "chipFamily": "ESP32-S3",
+      "chipFamily": "ESP32",
       "parts": [
         {
           "path": "bootloader.bin",
-          "offset": 0
+          "offset": 4096
         },
         {
           "path": "partition-table.bin",
