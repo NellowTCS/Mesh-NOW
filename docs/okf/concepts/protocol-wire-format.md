@@ -4,10 +4,10 @@ title: "Wire Format"
 description: "Binary frame layout, field sizes, byte order, and encoding specification."
 source: "https://nellowtcs.me/Mesh-NOW/docs/protocol/wire-format/"
 path: /protocol/wire-format/
-updated: 2026-12-21
+updated: 2026-12-24
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-21T21:10:52.897Z"
+  generated_at: "2026-12-24T19:53:33.773Z"
 ---
 ---
 title: "Wire Format"

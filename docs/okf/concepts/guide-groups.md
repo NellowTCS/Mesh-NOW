@@ -4,10 +4,10 @@ title: Groups
 description: "Group messaging with configurable group IDs."
 source: "https://nellowtcs.me/Mesh-NOW/docs/guide/groups/"
 path: /guide/groups/
-updated: 2026-12-21
+updated: 2026-12-24
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-21T21:10:52.897Z"
+  generated_at: "2026-12-24T19:53:33.772Z"
 ---
 ---
 title: "Groups"

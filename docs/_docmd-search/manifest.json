@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "model": "Xenova/all-MiniLM-L6-v2",
+  "model": "Snowflake/snowflake-arctic-embed-xs",
   "dimensions": 384,
   "status": "complete",
   "totalFiles": 16,
@@ -9,82 +9,82 @@
   "batchCount": 1,
   "files": {
     "api/index.md": {
-      "mtime": 1797887068654.9006,
+      "mtime": 1798141573833.1052,
       "size": 14544,
       "batches": []
     },
     "api/message-queue.md": {
-      "mtime": 1797887068655.005,
+      "mtime": 1798141573833.2542,
       "size": 4208,
       "batches": []
     },
     "getting-started/concepts.md": {
-      "mtime": 1797887068655.005,
+      "mtime": 1798141573833.2542,
       "size": 2932,
       "batches": []
     },
     "getting-started/installation.md": {
-      "mtime": 1797887068655.1272,
+      "mtime": 1798141573833.4216,
       "size": 2781,
       "batches": []
     },
     "getting-started/quickstart.md": {
-      "mtime": 1797887068655.1272,
+      "mtime": 1798141573833.4216,
       "size": 2151,
       "batches": []
     },
     "guide/configuration.md": {
-      "mtime": 1797887068655.1272,
+      "mtime": 1798141573833.4216,
       "size": 7215,
       "batches": []
     },
     "guide/encryption.md": {
-      "mtime": 1797887068655.2915,
+      "mtime": 1798141573833.6633,
       "size": 3653,
       "batches": []
     },
     "guide/groups.md": {
-      "mtime": 1797887068655.2915,
+      "mtime": 1798141573833.6633,
       "size": 2232,
       "batches": []
     },
     "guide/message-format.md": {
-      "mtime": 1797887068655.2915,
+      "mtime": 1798141573833.6633,
       "size": 6670,
       "batches": []
     },
     "guide/peer-discovery.md": {
-      "mtime": 1797887068655.2915,
+      "mtime": 1798141573833.6633,
       "size": 4372,
       "batches": []
     },
     "guide/reliability.md": {
-      "mtime": 1797887068655.2915,
+      "mtime": 1798141573833.6633,
       "size": 5826,
       "batches": []
     },
     "guide/routing.md": {
-      "mtime": 1797887068655.2915,
+      "mtime": 1798141573833.6633,
       "size": 3911,
       "batches": []
     },
     "guide/security.md": {
-      "mtime": 1797887068655.2915,
+      "mtime": 1798141573833.6633,
       "size": 7688,
       "batches": []
     },
     "index.md": {
-      "mtime": 1797887068655.2915,
+      "mtime": 1798141573833.6633,
       "size": 3242,
       "batches": []
     },
     "protocol/state-machine.md": {
-      "mtime": 1797887068655.2915,
+      "mtime": 1798141573833.6633,
       "size": 5308,
       "batches": []
     },
     "protocol/wire-format.md": {
-      "mtime": 1797887068655.7146,
+      "mtime": 1798141573834.3254,
       "size": 6066,
       "batches": []
     }
