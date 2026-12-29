@@ -7,7 +7,7 @@ path: /api/
 updated: 2026-12-29
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-29T10:37:57.603Z"
+  generated_at: "2026-12-29T10:45:31.942Z"
 ---
 ---
 title: "Mesh NOW API"

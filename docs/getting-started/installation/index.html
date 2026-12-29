@@ -1,19 +1,18 @@
 <!--
-  ---------------------------------------------------------------
-  docmd : the zero-config documentation engine.
-  @website https://docmd.io
-  [docmd-source] - Please do not remove this header.
-  ---------------------------------------------------------------
+---------------------------------------------------------------
+docmd : the zero-config documentation engine.
+@website https://docmd.io
+[docmd-source] - Please do not remove this header.
+---------------------------------------------------------------
 -->
-
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="generator" content="docmd v0.10.3">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <script>
+<html lang="en" data-palette="ruby">
+<head>
+<meta name="docmd-spa-scope" content="/Mesh-NOW/docs/|template-classic:shell||:ltr|8678ba56">
+<meta charset="UTF-8">
+<meta name="generator" content="docmd v0.11.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
       var root = "../../";
       if (root && !root.endsWith('/')) root += '/';
       if (root === '') root = './';
@@ -26,8 +25,9 @@
       window.DOCMD_BASE = "/Mesh-NOW/docs/";
       window.DOCMD_LOCALE = "";
       window.DOCMD_DEFAULT_LOCALE = "";
+      window.DOCMD_TEMPLATE = "classic";
     </script>
-    <script>/**
+<script>/**
  * --------------------------------------------------------------------
  * docmd : the zero-config documentation engine.
  *
@@ -100,17 +100,10 @@
     console.error('Theme init failed', e);
   }
 })();</script>
-    <title>Installation - Mesh-NOW</title>
-    
-    
-
-    <link id="site-favicon" rel="icon" href="../../assets/favicon.ico?v=my8kobu2">
-    <link rel="stylesheet" href="../../assets/css/docmd-main.css?v=my8kobu2">
-    
-    <link rel="stylesheet" href="../../assets/css/docmd-highlight-light.css?v=my8kobu2" id="hljs-light" >
-    <link rel="stylesheet" href="../../assets/css/docmd-highlight-dark.css?v=my8kobu2" id="hljs-dark" disabled>
-    
-    
+<title>Installation - Mesh-NOW</title>
+<link id="site-favicon" rel="icon" href="../../assets/favicon.ico?v=my8ky5c4">
+<link rel="stylesheet" href="../../assets/css/docmd-highlight-light.css?v=my8ky5c4" id="hljs-light" >
+<link rel="stylesheet" href="../../assets/css/docmd-highlight-dark.css?v=my8ky5c4" id="hljs-dark" disabled>
 <meta name="description" content="Set up ESP-IDF and integrate the Mesh-NOW library into your project.">
 <link rel="canonical" href="https://nellowtcs.me/Mesh-NOW/docs/getting-started/installation/">
 <meta property="og:title" content="Installation - Mesh-NOW">
@@ -124,1140 +117,1070 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mesh-NOW","item":"https://nellowtcs.me/Mesh-NOW/docs/"},{"@type":"ListItem","position":2,"name":"Installation","item":"https://nellowtcs.me/Mesh-NOW/docs/getting-started/installation/"}]}
 </script>
-
-
-
-
-<link rel="stylesheet" href="../../assets/css/docmd-theme-ruby.css?v=my8kobu2">
-<link rel="stylesheet" href="../../assets/css/docmd-git.css?v=my8kobu2">
-<link rel="stylesheet" href="../../assets/css/docmd-ai.css?v=my8kobu2">
-
-    
-    
-  </head>
-  <body
-    class="sidebar-collapsible"
-    data-default-collapsed="false"
-    data-copy-code-enabled="true" data-spa-enabled="true" data-source-file="docs/getting-started/installation.md">
-
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-
-    
-    
-
-    
-
-    
-    
-      <aside class="sidebar">
-        <div class="sidebar-header">
-          
-            <h1><a href="../../">
-                Mesh-NOW
-              </a></h1>
-          
-          <span class="mobile-view sidebar-menu-button float-right">
-            
+<link rel="stylesheet" href="../../assets/template/classic.css?v=my8ky5c4">
+<link rel="stylesheet" href="../../assets/template/classic-palettes.css?v=my8ky5c4">
+<link rel="stylesheet" href="../../assets/css/docmd-search.css?v=my8ky5c4">
+<link rel="stylesheet" href="../../assets/css/docmd-git.css?v=my8ky5c4">
+</head>
+<body
+class="sidebar-collapsible"
+data-default-collapsed="false"
+data-copy-code-enabled="true" data-spa-enabled="true" data-transitions="true" data-source-file="docs/getting-started/installation.md">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<aside class="sidebar">
+<div class="sidebar-header">
+<h1><a href="../../">
+Mesh-NOW
+</a></h1>
+<span class="mobile-view sidebar-menu-button float-right">
 <svg class="lucide-icon icon-menu " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-menu"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+class="lucide lucide-menu"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
 >
-  <path d="M4 5h16" />
-  <path d="M4 12h16" />
-  <path d="M4 19h16" />
+<path d="M4 5h16" />
+<path d="M4 12h16" />
+<path d="M4 19h16" />
 </svg>
-
-          </span>
-        </div>
-        <div class="sidebar-top-group">
-          
-          
-          
-          
-          
-        </div>
-        
-
-<nav class="sidebar-nav" aria-label="Main Navigation">
-  <ul>
-    
-      <li class="" >
-      
-        <a href="../../" class=" "
-          >
-           
-<svg class="lucide-icon icon-home " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-house"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
-  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Home
-            </span>
-          
-          
-        </a>
-        
-
-        
-      </li>
-    
-      <li class="active-parent expanded nav-group" >
-      
-        <span class="nav-label nav-group">
-           
-<svg class="lucide-icon icon-rocket " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-rocket"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
-  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
-  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
-  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Getting Started
-          </span>
-          
-        </span>
-        
-
-        
-          <ul class="submenu">
-            
-      <li class="" >
-      
-        <a href="../../getting-started/quickstart/" class=" "
-          >
-           
-<svg class="lucide-icon icon-play " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-play"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Quick Start
-            </span>
-          
-          
-        </a>
-        
-
-        
-      </li>
-    
-      <li class="active" >
-      
-        <a href="../../getting-started/installation/" class="active "
-          >
-           
-<svg class="lucide-icon icon-download " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-download"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M12 15V3" />
-  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-  <path d="m7 10 5 5 5-5" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Installation
-            </span>
-          
-          
-        </a>
-        
-
-        
-      </li>
-    
-      <li class="" >
-      
-        <a href="../../getting-started/concepts/" class=" "
-          >
-           
-<svg class="lucide-icon icon-book " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-book"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Core Concepts
-            </span>
-          
-          
-        </a>
-        
-
-        
-      </li>
-    
-          </ul>
-        
-      </li>
-    
-      <li class="expanded nav-group" >
-      
-        <span class="nav-label nav-group">
-           
-<svg class="lucide-icon icon-book-open " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-book-open"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M12 5v16" />
-  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Guide
-          </span>
-          
-        </span>
-        
-
-        
-          <ul class="submenu">
-            
-      <li class="" >
-      
-        <a href="../../guide/message-format/" class=" "
-          >
-           
-<svg class="lucide-icon icon-file-text " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-file-text"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
-  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-  <path d="M10 9H8" />
-  <path d="M16 13H8" />
-  <path d="M16 17H8" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Message Format
-            </span>
-          
-          
-        </a>
-        
-
-        
-      </li>
-    
-      <li class="" >
-      
-        <a href="../../guide/peer-discovery/" class=" "
-          >
-           
-<svg class="lucide-icon icon-search " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-search"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="m21 21-4.34-4.34" />
-  <circle cx="11" cy="11" r="8" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Peer Discovery
-            </span>
-          
-          
-        </a>
-        
-
-        
-      </li>
-    
-      <li class="" >
-      
-        <a href="../../guide/routing/" class=" "
-          >
-           
-<svg class="lucide-icon icon-radio " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-radio"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M16.247 7.761a6 6 0 0 1 0 8.478" />
-  <path d="M19.075 4.933a10 10 0 0 1 0 14.134" />
-  <path d="M4.925 19.067a10 10 0 0 1 0-14.134" />
-  <path d="M7.753 16.239a6 6 0 0 1 0-8.478" />
-  <circle cx="12" cy="12" r="2" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Routing
-            </span>
-          
-          
-        </a>
-        
-
-        
-      </li>
-    
-      <li class="" >
-      
-        <a href="../../guide/groups/" class=" "
-          >
-           
-<svg class="lucide-icon icon-users " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-users"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
-  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-  <circle cx="9" cy="7" r="4" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Groups
-            </span>
-          
-          
-        </a>
-        
-
-        
-      </li>
-    
-      <li class="" >
-      
-        <a href="../../guide/encryption/" class=" "
-          >
-           
-<svg class="lucide-icon icon-lock " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-lock"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Encryption
-            </span>
-          
-          
-        </a>
-        
-
-        
-      </li>
-    
-      <li class="" >
-      
-        <a href="../../guide/security/" class=" "
-          >
-           
-<svg class="lucide-icon icon-shield " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-shield"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Security
-            </span>
-          
-          
-        </a>
-        
-
-        
-      </li>
-    
-      <li class="" >
-      
-        <a href="../../guide/reliability/" class=" "
-          >
-           
-<svg class="lucide-icon icon-refresh-cw " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-refresh-cw"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-  <path d="M21 3v5h-5" />
-  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-  <path d="M8 16H3v5" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Reliability
-            </span>
-          
-          
-        </a>
-        
-
-        
-      </li>
-    
-      <li class="" >
-      
-        <a href="../../guide/configuration/" class=" "
-          >
-           
-<svg class="lucide-icon icon-settings " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-settings"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
-  <circle cx="12" cy="12" r="3" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Configuration
-            </span>
-          
-          
-        </a>
-        
-
-        
-      </li>
-    
-          </ul>
-        
-      </li>
-    
-      <li class="expanded nav-group" >
-      
-        <span class="nav-label nav-group">
-           
-<svg class="lucide-icon icon-code " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-code"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="m16 18 6-6-6-6" />
-  <path d="m8 6-6 6 6 6" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            API Reference
-          </span>
-          
-        </span>
-        
-
-        
-          <ul class="submenu">
-            
-      <li class="" >
-      
-        <a href="../../api/" class=" "
-          >
-           
-<svg class="lucide-icon icon-box " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-box"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
-  <path d="m3.3 7 8.7 5 8.7-5" />
-  <path d="M12 22V12" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Mesh NOW API
-            </span>
-          
-          
-        </a>
-        
-
-        
-      </li>
-    
-      <li class="" >
-      
-        <a href="../../api/message-queue/" class=" "
-          >
-           
-<svg class="lucide-icon icon-layers " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-layers"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
-  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
-  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Message Queue
-            </span>
-          
-          
-        </a>
-        
-
-        
-      </li>
-    
-          </ul>
-        
-      </li>
-    
-      <li class="expanded nav-group" >
-      
-        <span class="nav-label nav-group">
-           
-<svg class="lucide-icon icon-file-code " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-file-code"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
-  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-  <path d="M10 12.5 8 15l2 2.5" />
-  <path d="m14 12.5 2 2.5-2 2.5" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Protocol
-          </span>
-          
-        </span>
-        
-
-        
-          <ul class="submenu">
-            
-      <li class="" >
-      
-        <a href="../../protocol/wire-format/" class=" "
-          >
-           
-<svg class="lucide-icon icon-hash " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-hash"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <line x1="4" x2="20" y1="9" y2="9" />
-  <line x1="4" x2="20" y1="15" y2="15" />
-  <line x1="10" x2="8" y1="3" y2="21" />
-  <line x1="16" x2="14" y1="3" y2="21" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Wire Format
-            </span>
-          
-          
-        </a>
-        
-
-        
-      </li>
-    
-      <li class="" >
-      
-        <a href="../../protocol/state-machine/" class=" "
-          >
-           
-<svg class="lucide-icon icon-cpu " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-cpu"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M12 20v2" />
-  <path d="M12 2v2" />
-  <path d="M17 20v2" />
-  <path d="M17 2v2" />
-  <path d="M2 12h2" />
-  <path d="M2 17h2" />
-  <path d="M2 7h2" />
-  <path d="M20 12h2" />
-  <path d="M20 17h2" />
-  <path d="M20 7h2" />
-  <path d="M7 20v2" />
-  <path d="M7 2v2" />
-  <rect x="4" y="4" width="16" height="16" rx="2" />
-  <rect x="8" y="8" width="8" height="8" rx="1" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            State Machine
-            </span>
-          
-          
-        </a>
-        
-
-        
-      </li>
-    
-          </ul>
-        
-      </li>
-    
-      <li class="" >
-      
-        <a href="https://github.com/NellowTCS/Mesh-NOW" class=" "
-          target="_blank" rel="noopener">
-           
-          
-          <span class="nav-item-title">
-            GitHub
-            </span>
-          
-           
-<svg class="lucide-icon icon-external-link nav-external-icon" width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-external-link"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M15 3h6v6" />
-  <path d="M10 14 21 3" />
-  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-</svg>
-
-          
-        </a>
-        
-
-        
-      </li>
-    
-      <li class="" >
-      
-        <a href="https://NellowTCS.github.io/Mesh-NOW/index.html" class=" "
-          target="_blank" rel="noopener">
-           
-<svg class="lucide-icon icon-monitor " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-monitor"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <rect width="20" height="14" x="2" y="3" rx="2" />
-  <line x1="8" x2="16" y1="21" y2="21" />
-  <line x1="12" x2="12" y1="17" y2="21" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Demo
-            </span>
-          
-           
-<svg class="lucide-icon icon-external-link nav-external-icon" width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-external-link"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M15 3h6v6" />
-  <path d="M10 14 21 3" />
-  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-</svg>
-
-          
-        </a>
-        
-
-        
-      </li>
-    
-      <li class="" >
-      
-        <a href="https://NellowTCS.github.io/Mesh-NOW/flasher.html" class=" "
-          target="_blank" rel="noopener">
-           
-<svg class="lucide-icon icon-download " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-download"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M12 15V3" />
-  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-  <path d="m7 10 5 5 5-5" />
-</svg>
-
-          
-          <span class="nav-item-title">
-            Web Flasher
-            </span>
-          
-           
-<svg class="lucide-icon icon-external-link nav-external-icon" width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-external-link"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M15 3h6v6" />
-  <path d="M10 14 21 3" />
-  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-</svg>
-
-          
-        </a>
-        
-
-        
-      </li>
-    
-  </ul>
-</nav>
-        <div class="sidebar-bottom-group mt-auto">
-          
-          
-          
-          
-          
-        </div>
-      </aside>
-      
-      <div class="main-content-wrapper">
-        
-        
-        
-          <header class="page-header">
-            <div class="header-left">
-              
-                <button id="sidebar-toggle-button" class="sidebar-toggle-button"
-                  aria-label="Toggle Sidebar">
-                  
-<svg class="lucide-icon icon-chevron-left " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-chevron-left"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="m15 18-6-6 6-6" />
-</svg>
-
-                </button>
-              
-              <div class="header-titles-wrapper">
-                <span class="header-title">
-                  Installation
-                </span>
-              </div>
-            </div>
-            <div class="header-right">
-              
-                
-
-
-<div class="docmd-options-menu">
-    
-    <button class="docmd-search-trigger" aria-label="Search">
-        
-<svg class="lucide-icon icon-search " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-search"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="m21 21-4.34-4.34" />
-  <circle cx="11" cy="11" r="8" />
-</svg>
-
-        <span class="search-label">Search</span>
-        <span class="search-keys"><kbd class="docmd-kbd">⌘</kbd><kbd class="docmd-kbd">K</kbd></span>
-    </button>
-    
-
-    
-
-    
-
-    
-    <button class="theme-toggle-button" aria-label="Toggle theme" title="Toggle theme">
-        
-<svg class="lucide-icon icon-sun icon-sun" width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-sun"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <circle cx="12" cy="12" r="4" />
-  <path d="M12 2v2" />
-  <path d="M12 20v2" />
-  <path d="m4.93 4.93 1.41 1.41" />
-  <path d="m17.66 17.66 1.41 1.41" />
-  <path d="M2 12h2" />
-  <path d="M20 12h2" />
-  <path d="m6.34 17.66-1.41 1.41" />
-  <path d="m19.07 4.93-1.41 1.41" />
-</svg>
- 
-<svg class="lucide-icon icon-moon icon-moon" width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-moon"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
-</svg>
-
-    </button>
-    
-
-    
-
-    
+</span>
 </div>
-
-              
-            </div>
-          </header>
-        
-        <div class="content-theme-cover">
-          <main class="content-area" id="main-content">
-            <div class="content-layout">
-              <div class="main-content">
-                <div class="docmd-breadcrumbs-row">
-                  <div id="docmd-raw-markdown" data-content="---%0Atitle%3A%20%22Installation%22%0Adescription%3A%20%22Set%20up%20ESP-IDF%20and%20integrate%20the%20Mesh-NOW%20library%20into%20your%20project.%22%0A---%0A%0AThree%20ways%20to%20use%20Mesh-NOW%3A%20as%20an%20ESP-IDF%20component%20(via%20the%20component%20manager%20or%20%60EXTRA_COMPONENT_DIRS%60)%2C%20as%20a%20PlatformIO%20library%2C%20or%20by%20copying%20the%20source%20directly.%0A%0A%3A%3A%3A%20tabs%0A%0A%3A%3A%3A%20tab%20%22ESP-IDF%20Component%22%0A%0AThe%20recommended%20path%20is%20the%20ESP-IDF%20component%20manager.%20Add%20this%20to%20your%20project&#039;s%20%60idf_component.yml%60%3A%0A%0A%60%60%60yaml%0Adependencies%3A%0A%20%20mesh_now%3A%0A%20%20%20%20git%3A%20https%3A%2F%2Fgithub.com%2FNellowTCS%2FMesh-NOW.git%0A%20%20%20%20path%3A%20Build%0A%60%60%60%0A%0AThe%20%60path%60%20field%20resolves%20the%20component%20subdirectory%2C%20and%20the%20library%20registers%20under%20the%20name%20%60mesh_now%60.%0A%0AAlternatively%2C%20point%20%60EXTRA_COMPONENT_DIRS%60%20at%20%60Build%2F%60%20in%20your%20project&#039;s%20%60CMakeLists.txt%60.%20The%20library%20is%20self-contained%20(the%20vendored%20mpack%20is%20compiled%20in)%20and%20registers%20under%20the%20component%20name%20%60Build%60%2C%20which%20is%20just%20the%20directory%20name%3A%0A%0A%60%60%60cmake%0Aset(EXTRA_COMPONENT_DIRS%0A%20%20%20%20%22%2Fpath%2Fto%2FMesh-NOW%2FBuild%22)%0A%60%60%60%0A%0AThen%20depend%20on%20it%20in%20your%20component%3A%0A%0A%60%60%60cmake%0Aidf_component_register(SRCS%20%22main.c%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20REQUIRES%20Build)%0A%60%60%60%0A%0A%3A%3A%3A%20%2Ftab%0A%0A%3A%3A%3A%20tab%20%22PlatformIO%22%0A%0AAdd%20to%20your%20%60platformio.ini%60%3A%0A%0A%60%60%60ini%0Alib_deps%20%3D%0A%20%20%20%20https%3A%2F%2Fgithub.com%2FNellowTCS%2FMesh-NOW.git%0A%60%60%60%0A%0AThe%20repository%20root%20carries%20a%20%60library.json%60%20manifest%20that%20matches%20the%20ESP-IDF%20and%20Arduino%20frameworks%3B%20the%20Arduino%20framework%20is%20used%20through%20PlatformIO%20or%20Git%20Submodule%20rather%20than%20the%20Arduino%20Library%20Manager%20(see%20the%20%5BREADME%5D(https%3A%2F%2Fgithub.com%2FNellowTCS%2FMesh-NOW%23arduino)).%0A%0A%3A%3A%3A%20%2Ftab%0A%0A%3A%3A%3A%20tab%20%22Manual%22%0A%0ACopy%20the%20%60Build%2F%60%20directory%20into%20your%20project%2C%20renaming%20it%20to%20%60mesh_now%60%3A%0A%0A%60%60%60bash%0Acp%20-r%20%2Fpath%2Fto%2FMesh-NOW%2FBuild%20your-project%2Fcomponents%2Fmesh_now%0A%60%60%60%0A%0AThat%20keeps%20the%20component%20registered%20under%20the%20name%20%60mesh_now%60.%20(When%20used%20in-place%20via%20%60EXTRA_COMPONENT_DIRS%60%2C%20the%20component%20is%20named%20%60Build%60%20because%20that%20is%20the%20directory%20name.)%0A%0AMake%20sure%20your%20build%20system%20includes%20the%20component%20directory.%0A%0A%3A%3A%3A%20%2Ftab%0A%0A%3A%3A%3A%20%2Ftabs%0A%0A%23%23%20Prerequisites%0A%0A%3A%3A%3A%20callout%20info%20title%3A%22ESP-IDF%22%0AMesh-NOW%20requires%20ESP-IDF%20v5.5%20or%20later.%20The%20code%20targets%20the%20v5.x%20ESP-NOW%20APIs%20and%20%60esp_timer%60%2C%20so%20v4.x%20is%20not%20supported.%0A%3A%3A%3A%20%2Fcallout%0A%0A%23%23%23%20Install%20ESP-IDF%0A%0A%60%60%60bash%0Agit%20clone%20--recursive%20https%3A%2F%2Fgithub.com%2Fespressif%2Fesp-idf.git%0Acd%20esp-idf%0A.%2Finstall.sh%20esp32%0A.%20.%2Fexport.sh%0A%60%60%60%0A%0A%23%23%23%20Verify%0A%0A%60%60%60bash%0Aidf.py%20--version%0A%23%20Should%20output%20v5.5.1%20or%20later%0A%60%60%60%0A%0A%23%23%20Header%20Include%0A%0A%60%60%60c%0A%23include%20%22mesh_now.h%22%0A%60%60%60%0A%0AThe%20header%20exposes%20all%20public%20types%2C%20constants%2C%20and%20function%20declarations.%20It%20carries%20an%20%60extern%20%22C%22%60%20wrapper%20for%20C%2B%2B%20projects.%0A%0A%23%23%20Next%20Steps%0A%0A%3A%3A%3A%20grids%0A%3A%3A%3A%20grid%0A%3A%3A%3A%20button%20%22Quick%20Start%22%20.%2Fquickstart.md%20icon%3Aplay%0A%3A%3A%3A%20%2Fgrid%0A%0A%3A%3A%3A%20grid%0A%3A%3A%3A%20button%20%22Core%20Concepts%22%20.%2Fconcepts.md%20icon%3Abook%0A%3A%3A%3A%20%2Fgrid%0A%0A%3A%3A%3A%20grid%0A%3A%3A%3A%20button%20%22Message%20Format%22%20..%2Fguide%2Fmessage-format.md%20icon%3Afile-text%0A%3A%3A%3A%20%2Fgrid%0A%3A%3A%3A%20%2Fgrids%0A" style="display: none;"></div>
-                  
-                    <nav aria-label="breadcrumb" class="docmd-breadcrumbs">
-                      <ol>
-                        
-                        
-                          <li class="breadcrumb-item " >
-                            
-                              <span>Getting Started</span>
-                            
-                            
-                              <span class="breadcrumb-separator">
+<div class="sidebar-top-group">
+</div>
+<nav class="sidebar-nav" aria-label="Main Navigation">
+<ul>
+<li class="" >
+<a href="../../" class=" "
+>
+<svg class="lucide-icon icon-home " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-house"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+<path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg>
+<span class="nav-item-title">
+Home
+</span>
+</a>
+</li>
+<li class="active-parent expanded nav-group" >
+<span class="nav-label nav-group">
+<svg class="lucide-icon icon-rocket " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-rocket"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+<path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+<path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" />
+</svg>
+<span class="nav-item-title">
+Getting Started
+</span>
+</span>
+<ul class="submenu">
+<li class="" >
+<a href="../../getting-started/quickstart/" class=" "
+>
+<svg class="lucide-icon icon-play " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-play"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg>
+<span class="nav-item-title">
+Quick Start
+</span>
+</a>
+</li>
+<li class="active" >
+<a href="../../getting-started/installation/" class="active "
+>
+<svg class="lucide-icon icon-download " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-download"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M12 15V3" />
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+<path d="m7 10 5 5 5-5" />
+</svg>
+<span class="nav-item-title">
+Installation
+</span>
+</a>
+</li>
+<li class="" >
+<a href="../../getting-started/concepts/" class=" "
+>
+<svg class="lucide-icon icon-book " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-book"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+</svg>
+<span class="nav-item-title">
+Core Concepts
+</span>
+</a>
+</li>
+</ul>
+</li>
+<li class="expanded nav-group" >
+<span class="nav-label nav-group">
+<svg class="lucide-icon icon-book-open " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-book-open"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M12 5v16" />
+<path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg>
+<span class="nav-item-title">
+Guide
+</span>
+</span>
+<ul class="submenu">
+<li class="" >
+<a href="../../guide/message-format/" class=" "
+>
+<svg class="lucide-icon icon-file-text " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-file-text"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+<path d="M14 2v5a1 1 0 0 0 1 1h5" />
+<path d="M10 9H8" />
+<path d="M16 13H8" />
+<path d="M16 17H8" />
+</svg>
+<span class="nav-item-title">
+Message Format
+</span>
+</a>
+</li>
+<li class="" >
+<a href="../../guide/peer-discovery/" class=" "
+>
+<svg class="lucide-icon icon-search " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-search"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="m21 21-4.34-4.34" />
+<circle cx="11" cy="11" r="8" />
+</svg>
+<span class="nav-item-title">
+Peer Discovery
+</span>
+</a>
+</li>
+<li class="" >
+<a href="../../guide/routing/" class=" "
+>
+<svg class="lucide-icon icon-radio " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-radio"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M16.247 7.761a6 6 0 0 1 0 8.478" />
+<path d="M19.075 4.933a10 10 0 0 1 0 14.134" />
+<path d="M4.925 19.067a10 10 0 0 1 0-14.134" />
+<path d="M7.753 16.239a6 6 0 0 1 0-8.478" />
+<circle cx="12" cy="12" r="2" />
+</svg>
+<span class="nav-item-title">
+Routing
+</span>
+</a>
+</li>
+<li class="" >
+<a href="../../guide/groups/" class=" "
+>
+<svg class="lucide-icon icon-users " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-users"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+<path d="M16 3.128a4 4 0 0 1 0 7.744" />
+<path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+<circle cx="9" cy="7" r="4" />
+</svg>
+<span class="nav-item-title">
+Groups
+</span>
+</a>
+</li>
+<li class="" >
+<a href="../../guide/encryption/" class=" "
+>
+<svg class="lucide-icon icon-lock " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-lock"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+<path d="M7 11V7a5 5 0 0 1 10 0v4" />
+</svg>
+<span class="nav-item-title">
+Encryption
+</span>
+</a>
+</li>
+<li class="" >
+<a href="../../guide/security/" class=" "
+>
+<svg class="lucide-icon icon-shield " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-shield"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+</svg>
+<span class="nav-item-title">
+Security
+</span>
+</a>
+</li>
+<li class="" >
+<a href="../../guide/reliability/" class=" "
+>
+<svg class="lucide-icon icon-refresh-cw " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-refresh-cw"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+<path d="M21 3v5h-5" />
+<path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+<path d="M8 16H3v5" />
+</svg>
+<span class="nav-item-title">
+Reliability
+</span>
+</a>
+</li>
+<li class="" >
+<a href="../../guide/configuration/" class=" "
+>
+<svg class="lucide-icon icon-settings " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-settings"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+<circle cx="12" cy="12" r="3" />
+</svg>
+<span class="nav-item-title">
+Configuration
+</span>
+</a>
+</li>
+</ul>
+</li>
+<li class="expanded nav-group" >
+<span class="nav-label nav-group">
+<svg class="lucide-icon icon-code " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-code"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="m16 18 6-6-6-6" />
+<path d="m8 6-6 6 6 6" />
+</svg>
+<span class="nav-item-title">
+API Reference
+</span>
+</span>
+<ul class="submenu">
+<li class="" >
+<a href="../../api/" class=" "
+>
+<svg class="lucide-icon icon-box " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-box"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+<path d="m3.3 7 8.7 5 8.7-5" />
+<path d="M12 22V12" />
+</svg>
+<span class="nav-item-title">
+Mesh NOW API
+</span>
+</a>
+</li>
+<li class="" >
+<a href="../../api/message-queue/" class=" "
+>
+<svg class="lucide-icon icon-layers " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-layers"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+<path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+<path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+<span class="nav-item-title">
+Message Queue
+</span>
+</a>
+</li>
+</ul>
+</li>
+<li class="expanded nav-group" >
+<span class="nav-label nav-group">
+<svg class="lucide-icon icon-file-code " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-file-code"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+<path d="M14 2v5a1 1 0 0 0 1 1h5" />
+<path d="M10 12.5 8 15l2 2.5" />
+<path d="m14 12.5 2 2.5-2 2.5" />
+</svg>
+<span class="nav-item-title">
+Protocol
+</span>
+</span>
+<ul class="submenu">
+<li class="" >
+<a href="../../protocol/wire-format/" class=" "
+>
+<svg class="lucide-icon icon-hash " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-hash"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<line x1="4" x2="20" y1="9" y2="9" />
+<line x1="4" x2="20" y1="15" y2="15" />
+<line x1="10" x2="8" y1="3" y2="21" />
+<line x1="16" x2="14" y1="3" y2="21" />
+</svg>
+<span class="nav-item-title">
+Wire Format
+</span>
+</a>
+</li>
+<li class="" >
+<a href="../../protocol/state-machine/" class=" "
+>
+<svg class="lucide-icon icon-cpu " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-cpu"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M12 20v2" />
+<path d="M12 2v2" />
+<path d="M17 20v2" />
+<path d="M17 2v2" />
+<path d="M2 12h2" />
+<path d="M2 17h2" />
+<path d="M2 7h2" />
+<path d="M20 12h2" />
+<path d="M20 17h2" />
+<path d="M20 7h2" />
+<path d="M7 20v2" />
+<path d="M7 2v2" />
+<rect x="4" y="4" width="16" height="16" rx="2" />
+<rect x="8" y="8" width="8" height="8" rx="1" />
+</svg>
+<span class="nav-item-title">
+State Machine
+</span>
+</a>
+</li>
+</ul>
+</li>
+<li class="" >
+<a href="https://github.com/NellowTCS/Mesh-NOW" class=" "
+target="_blank" rel="noopener">
+<svg class="lucide-icon icon-github " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+<span class="nav-item-title">
+GitHub
+</span>
+<svg class="lucide-icon icon-external-link nav-external-icon" width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-external-link"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M15 3h6v6" />
+<path d="M10 14 21 3" />
+<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+</svg>
+</a>
+</li>
+<li class="" >
+<a href="https://NellowTCS.github.io/Mesh-NOW/index.html" class=" "
+target="_blank" rel="noopener">
+<svg class="lucide-icon icon-monitor " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-monitor"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<rect width="20" height="14" x="2" y="3" rx="2" />
+<line x1="8" x2="16" y1="21" y2="21" />
+<line x1="12" x2="12" y1="17" y2="21" />
+</svg>
+<span class="nav-item-title">
+Demo
+</span>
+<svg class="lucide-icon icon-external-link nav-external-icon" width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-external-link"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M15 3h6v6" />
+<path d="M10 14 21 3" />
+<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+</svg>
+</a>
+</li>
+<li class="" >
+<a href="https://NellowTCS.github.io/Mesh-NOW/flasher.html" class=" "
+target="_blank" rel="noopener">
+<svg class="lucide-icon icon-download " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-download"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M12 15V3" />
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+<path d="m7 10 5 5 5-5" />
+</svg>
+<span class="nav-item-title">
+Web Flasher
+</span>
+<svg class="lucide-icon icon-external-link nav-external-icon" width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-external-link"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M15 3h6v6" />
+<path d="M10 14 21 3" />
+<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+</svg>
+</a>
+</li>
+</ul>
+</nav>
+<div class="sidebar-bottom-group mt-auto">
+</div>
+</aside>
+<div class="main-content-wrapper">
+<header class="page-header">
+<div class="header-left">
+<button id="sidebar-toggle-button" class="sidebar-toggle-button"
+aria-label="Toggle Sidebar">
+<svg class="lucide-icon icon-chevron-left " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-chevron-left"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="m15 18-6-6 6-6" />
+</svg>
+</button>
+<div class="header-titles-wrapper">
+<span class="header-title">
+Installation
+</span>
+</div>
+</div>
+<div class="header-right">
+<div class="docmd-options-menu">
+<button class="docmd-search-trigger" aria-label="Search">
+<svg class="lucide-icon icon-search " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-search"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="m21 21-4.34-4.34" />
+<circle cx="11" cy="11" r="8" />
+</svg>
+<span class="search-label">Search</span>
+<span class="search-keys"><kbd class="docmd-kbd">⌘</kbd><kbd class="docmd-kbd">K</kbd></span>
+</button>
+<button class="theme-toggle-button" aria-label="Toggle theme" title="Toggle theme">
+<svg class="lucide-icon icon-sun icon-sun" width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-sun"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<circle cx="12" cy="12" r="4" />
+<path d="M12 2v2" />
+<path d="M12 20v2" />
+<path d="m4.93 4.93 1.41 1.41" />
+<path d="m17.66 17.66 1.41 1.41" />
+<path d="M2 12h2" />
+<path d="M20 12h2" />
+<path d="m6.34 17.66-1.41 1.41" />
+<path d="m19.07 4.93-1.41 1.41" />
+</svg>
+<svg class="lucide-icon icon-moon icon-moon" width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-moon"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+</button>
+</div>
+</div>
+</header>
+<div class="content-theme-cover">
+<main class="content-area" id="main-content">
+<div class="content-layout">
+<div class="main-content">
+<div class="docmd-breadcrumbs-row">
+<div id="docmd-raw-markdown" data-content="---%0Atitle%3A%20%22Installation%22%0Adescription%3A%20%22Set%20up%20ESP-IDF%20and%20integrate%20the%20Mesh-NOW%20library%20into%20your%20project.%22%0A---%0A%0AThree%20ways%20to%20use%20Mesh-NOW%3A%20as%20an%20ESP-IDF%20component%20(via%20the%20component%20manager%20or%20%60EXTRA_COMPONENT_DIRS%60)%2C%20as%20a%20PlatformIO%20library%2C%20or%20by%20copying%20the%20source%20directly.%0A%0A%3A%3A%3A%20tabs%0A%0A%3A%3A%3A%20tab%20%22ESP-IDF%20Component%22%0A%0AThe%20recommended%20path%20is%20the%20ESP-IDF%20component%20manager.%20Add%20this%20to%20your%20project&#039;s%20%60idf_component.yml%60%3A%0A%0A%60%60%60yaml%0Adependencies%3A%0A%20%20mesh_now%3A%0A%20%20%20%20git%3A%20https%3A%2F%2Fgithub.com%2FNellowTCS%2FMesh-NOW.git%0A%20%20%20%20path%3A%20Build%0A%60%60%60%0A%0AThe%20%60path%60%20field%20resolves%20the%20component%20subdirectory%2C%20and%20the%20library%20registers%20under%20the%20name%20%60mesh_now%60.%0A%0AAlternatively%2C%20point%20%60EXTRA_COMPONENT_DIRS%60%20at%20%60Build%2F%60%20in%20your%20project&#039;s%20%60CMakeLists.txt%60.%20The%20library%20is%20self-contained%20(the%20vendored%20mpack%20is%20compiled%20in)%20and%20registers%20under%20the%20component%20name%20%60Build%60%2C%20which%20is%20just%20the%20directory%20name%3A%0A%0A%60%60%60cmake%0Aset(EXTRA_COMPONENT_DIRS%0A%20%20%20%20%22%2Fpath%2Fto%2FMesh-NOW%2FBuild%22)%0A%60%60%60%0A%0AThen%20depend%20on%20it%20in%20your%20component%3A%0A%0A%60%60%60cmake%0Aidf_component_register(SRCS%20%22main.c%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20REQUIRES%20Build)%0A%60%60%60%0A%0A%3A%3A%3A%20%2Ftab%0A%0A%3A%3A%3A%20tab%20%22PlatformIO%22%0A%0AAdd%20to%20your%20%60platformio.ini%60%3A%0A%0A%60%60%60ini%0Alib_deps%20%3D%0A%20%20%20%20https%3A%2F%2Fgithub.com%2FNellowTCS%2FMesh-NOW.git%0A%60%60%60%0A%0AThe%20repository%20root%20carries%20a%20%60library.json%60%20manifest%20that%20matches%20the%20ESP-IDF%20and%20Arduino%20frameworks%3B%20the%20Arduino%20framework%20is%20used%20through%20PlatformIO%20or%20Git%20Submodule%20rather%20than%20the%20Arduino%20Library%20Manager%20(see%20the%20%5BREADME%5D(https%3A%2F%2Fgithub.com%2FNellowTCS%2FMesh-NOW%23arduino)).%0A%0A%3A%3A%3A%20%2Ftab%0A%0A%3A%3A%3A%20tab%20%22Manual%22%0A%0ACopy%20the%20%60Build%2F%60%20directory%20into%20your%20project%2C%20renaming%20it%20to%20%60mesh_now%60%3A%0A%0A%60%60%60bash%0Acp%20-r%20%2Fpath%2Fto%2FMesh-NOW%2FBuild%20your-project%2Fcomponents%2Fmesh_now%0A%60%60%60%0A%0AThat%20keeps%20the%20component%20registered%20under%20the%20name%20%60mesh_now%60.%20(When%20used%20in-place%20via%20%60EXTRA_COMPONENT_DIRS%60%2C%20the%20component%20is%20named%20%60Build%60%20because%20that%20is%20the%20directory%20name.)%0A%0AMake%20sure%20your%20build%20system%20includes%20the%20component%20directory.%0A%0A%3A%3A%3A%20%2Ftab%0A%0A%3A%3A%3A%20%2Ftabs%0A%0A%23%23%20Prerequisites%0A%0A%3A%3A%3A%20callout%20info%20title%3A%22ESP-IDF%22%0AMesh-NOW%20requires%20ESP-IDF%20v5.5%20or%20later.%20The%20code%20targets%20the%20v5.x%20ESP-NOW%20APIs%20and%20%60esp_timer%60%2C%20so%20v4.x%20is%20not%20supported.%0A%3A%3A%3A%20%2Fcallout%0A%0A%23%23%23%20Install%20ESP-IDF%0A%0A%60%60%60bash%0Agit%20clone%20--recursive%20https%3A%2F%2Fgithub.com%2Fespressif%2Fesp-idf.git%0Acd%20esp-idf%0A.%2Finstall.sh%20esp32%0A.%20.%2Fexport.sh%0A%60%60%60%0A%0A%23%23%23%20Verify%0A%0A%60%60%60bash%0Aidf.py%20--version%0A%23%20Should%20output%20v5.5.1%20or%20later%0A%60%60%60%0A%0A%23%23%20Header%20Include%0A%0A%60%60%60c%0A%23include%20%22mesh_now.h%22%0A%60%60%60%0A%0AThe%20header%20exposes%20all%20public%20types%2C%20constants%2C%20and%20function%20declarations.%20It%20carries%20an%20%60extern%20%22C%22%60%20wrapper%20for%20C%2B%2B%20projects.%0A%0A%23%23%20Next%20Steps%0A%0A%3A%3A%3A%20grids%0A%3A%3A%3A%20grid%0A%3A%3A%3A%20button%20%22Quick%20Start%22%20.%2Fquickstart.md%20icon%3Aplay%0A%3A%3A%3A%20%2Fgrid%0A%0A%3A%3A%3A%20grid%0A%3A%3A%3A%20button%20%22Core%20Concepts%22%20.%2Fconcepts.md%20icon%3Abook%0A%3A%3A%3A%20%2Fgrid%0A%0A%3A%3A%3A%20grid%0A%3A%3A%3A%20button%20%22Message%20Format%22%20..%2Fguide%2Fmessage-format.md%20icon%3Afile-text%0A%3A%3A%3A%20%2Fgrid%0A%3A%3A%3A%20%2Fgrids%0A" style="display: none;"></div>
+<nav aria-label="breadcrumb" class="docmd-breadcrumbs">
+<ol>
+<li class="breadcrumb-item " >
+<span>Getting Started</span>
+<span class="breadcrumb-separator">
 <svg class="lucide-icon icon-chevron-right " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-chevron-right"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+class="lucide lucide-chevron-right"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
 >
-  <path d="m9 18 6-6-6-6" />
+<path d="m9 18 6-6-6-6" />
 </svg>
 </span>
-                            
-                          </li>
-                        
-                          <li class="breadcrumb-item active" aria-current="page">
-                            
-                              <span>Installation</span>
-                            
-                            
-                          </li>
-                        
-                      </ol>
-                    </nav>
-                  
-
-                  
-                  
-                    <div class="docmd-copy-widgets">
-                      
-                        <button class="docmd-copy-btn docmd-copy-raw-btn" data-copied="Copied!" title="Copy Markdown" aria-label="Copy Markdown">
-                          <span class="docmd-btn-icon">
+</li>
+<li class="breadcrumb-item active" aria-current="page">
+<span>Installation</span>
+</li>
+</ol>
+</nav>
+<div class="docmd-copy-widgets docmd-page-actions classic-page-actions">
+<div class="docmd-action-pill" data-action-menu="copy">
+<button type="button" class="docmd-action-trigger" aria-haspopup="true" aria-expanded="false" aria-label="Copy">
+<span class="docmd-action-icon">
 <svg class="lucide-icon icon-copy " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-copy"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+class="lucide lucide-copy"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
 >
-  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+<rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
 </svg>
 </span>
-                        </button>
-                      
-                      
-                        <button class="docmd-copy-btn docmd-copy-context-btn" data-copied="Copied!" title="Copy Context">
-                          <span class="docmd-btn-icon">
-<svg class="lucide-icon icon-message-square " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-message-square"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+<span class="docmd-action-text">Copy</span>
+<span class="docmd-action-caret">
+<svg class="lucide-icon icon-chevron-down " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-chevron-down"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
 >
-  <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
+<path d="m6 9 6 6 6-6" />
 </svg>
 </span>
-                          <span class="docmd-btn-text">Copy Context</span>
-                        </button>
-                      
-                      
-                    </div>
-                  
-                </div>
-                
-                  <h1 class="docmd-focus-title">
-                    Installation
-                  </h1>
-                
-                <p>Three ways to use Mesh-NOW: as an ESP-IDF component (via the component manager or <code>EXTRA_COMPONENT_DIRS</code>), as a PlatformIO library, or by copying the source directly.</p>
+</button>
+<div class="docmd-action-menu" role="menu">
+<button type="button" class="docmd-action-item docmd-copy-raw-btn" role="menuitem" data-copied="Copied!">
+<span class="docmd-action-item-icon">
+<svg class="lucide-icon icon-file-text " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-file-text"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+<path d="M14 2v5a1 1 0 0 0 1 1h5" />
+<path d="M10 9H8" />
+<path d="M16 13H8" />
+<path d="M16 17H8" />
+</svg>
+</span>
+<span class="docmd-action-item-text">
+<strong class="docmd-btn-label">Copy Markdown</strong>
+<small>Raw page source without frontmatter</small>
+</span>
+</button>
+<button type="button" class="docmd-action-item docmd-copy-context-btn" role="menuitem" data-copied="Copied!">
+<span class="docmd-action-item-icon">
+<svg class="lucide-icon icon-sparkles " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-sparkles"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+<path d="M20 2v4" />
+<path d="M22 4h-4" />
+<circle cx="4" cy="20" r="2" />
+</svg>
+</span>
+<span class="docmd-action-item-text">
+<strong class="docmd-btn-label">Copy Context</strong>
+<small>URL, metadata, and full Markdown</small>
+</span>
+</button>
+<button type="button" class="docmd-action-item docmd-copy-url-btn" role="menuitem" data-copied="Copied!">
+<span class="docmd-action-item-icon">
+<svg class="lucide-icon icon-link " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-link"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" />
+<path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" />
+<path d="m9 15 6-6" />
+</svg>
+</span>
+<span class="docmd-action-item-text">
+<strong class="docmd-btn-label">Copy Page URL</strong>
+<small>Direct shareable link to this page</small>
+</span>
+</button>
+</div>
+</div>
+<div class="docmd-action-pill" data-action-menu="export">
+<button type="button" class="docmd-action-trigger" aria-haspopup="true" aria-expanded="false" aria-label="Export">
+<span class="docmd-action-icon">
+<svg class="lucide-icon icon-download " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-download"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M12 15V3" />
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+<path d="m7 10 5 5 5-5" />
+</svg>
+</span>
+<span class="docmd-action-text">Export</span>
+<span class="docmd-action-caret">
+<svg class="lucide-icon icon-chevron-down " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-chevron-down"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="m6 9 6 6 6-6" />
+</svg>
+</span>
+</button>
+<div class="docmd-action-menu" role="menu">
+<button type="button" class="docmd-action-item docmd-export-md-btn" role="menuitem">
+<span class="docmd-action-item-icon">
+<svg class="lucide-icon icon-file-code " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-file-code"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+<path d="M14 2v5a1 1 0 0 0 1 1h5" />
+<path d="M10 12.5 8 15l2 2.5" />
+<path d="m14 12.5 2 2.5-2 2.5" />
+</svg>
+</span>
+<span class="docmd-action-item-text">
+<strong>Download Markdown</strong>
+<small>Save page source as .md</small>
+</span>
+</button>
+<button type="button" class="docmd-action-item docmd-export-txt-btn" role="menuitem">
+<span class="docmd-action-item-icon">
+<svg class="lucide-icon icon-file-text " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-file-text"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+<path d="M14 2v5a1 1 0 0 0 1 1h5" />
+<path d="M10 9H8" />
+<path d="M16 13H8" />
+<path d="M16 17H8" />
+</svg>
+</span>
+<span class="docmd-action-item-text">
+<strong>Download Plain Text</strong>
+<small>Clean readable .txt document</small>
+</span>
+</button>
+<button type="button" class="docmd-action-item docmd-export-json-btn" role="menuitem">
+<span class="docmd-action-item-icon">
+<svg class="lucide-icon icon-braces " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-braces"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+<path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" />
+</svg>
+</span>
+<span class="docmd-action-item-text">
+<strong>Download JSON Context</strong>
+<small>Structured page data for pipelines</small>
+</span>
+</button>
+</div>
+</div>
+<div class="docmd-action-pill" data-action-menu="ai">
+<button type="button" class="docmd-action-trigger" aria-haspopup="true" aria-expanded="false" aria-label="Ask AI">
+<span class="docmd-action-icon">
+<svg class="lucide-icon icon-sparkles " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-sparkles"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+<path d="M20 2v4" />
+<path d="M22 4h-4" />
+<circle cx="4" cy="20" r="2" />
+</svg>
+</span>
+<span class="docmd-action-text">Ask AI</span>
+<span class="docmd-action-caret">
+<svg class="lucide-icon icon-chevron-down " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-chevron-down"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="m6 9 6 6 6-6" />
+</svg>
+</span>
+</button>
+<div class="docmd-action-menu" role="menu">
+<button type="button" class="docmd-action-item docmd-ai-share-btn" data-ai-provider="chatgpt" role="menuitem">
+<span class="docmd-action-item-icon"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/></svg></span>
+<span class="docmd-action-item-text"><strong>Open in ChatGPT</strong><small>Ask questions about this page</small></span>
+</button>
+<button type="button" class="docmd-action-item docmd-ai-share-btn" data-ai-provider="claude" role="menuitem">
+<span class="docmd-action-item-icon"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"/></svg></span>
+<span class="docmd-action-item-text"><strong>Open in Claude</strong><small>Analyse and discuss with Claude</small></span>
+</button>
+<button type="button" class="docmd-action-item docmd-ai-share-btn" data-ai-provider="gemini" role="menuitem">
+<span class="docmd-action-item-icon"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"/></svg></span>
+<span class="docmd-action-item-text"><strong>Open in Gemini</strong><small>Explore this page with Gemini</small></span>
+</button>
+<button type="button" class="docmd-action-item docmd-ai-share-btn" data-ai-provider="grok" role="menuitem">
+<span class="docmd-action-item-icon"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"/></svg></span>
+<span class="docmd-action-item-text"><strong>Open in Grok</strong><small>Ask Grok about this guide</small></span>
+</button>
+<div class="docmd-action-divider" role="separator"></div>
+<button type="button" class="docmd-action-item docmd-ai-share-btn" data-ai-provider="cursor" role="menuitem">
+<span class="docmd-action-item-icon"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.106 5.68L12.5.135a.998.998 0 00-.998 0L1.893 5.68a.84.84 0 00-.419.726v11.186c0 .3.16.577.42.727l9.607 5.547a.999.999 0 00.998 0l9.608-5.547a.84.84 0 00.42-.727V6.407a.84.84 0 00-.42-.726zm-.603 1.176L12.228 22.92c-.063.108-.228.064-.228-.061V12.34a.59.59 0 00-.295-.51l-9.11-5.26c-.107-.062-.063-.228.062-.228h18.55c.264 0 .428.286.296.514z"/></svg></span>
+<span class="docmd-action-item-text"><strong>Open in Cursor</strong><small>Send prompt straight to Cursor IDE</small></span>
+</button>
+<button type="button" class="docmd-action-item docmd-ai-share-btn" data-ai-provider="copilot" role="menuitem">
+<span class="docmd-action-item-icon"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M19.245 5.364c1.322 1.36 1.877 3.216 2.11 5.817.622 0 1.2.135 1.592.654l.73.964c.21.278.323.61.323.955v2.62c0 .339-.173.669-.453.868C20.239 19.602 16.157 21.5 12 21.5c-4.6 0-9.205-2.583-11.547-4.258-.28-.2-.452-.53-.453-.868v-2.62c0-.345.113-.679.321-.956l.73-.963c.392-.517.974-.654 1.593-.654l.029-.297c.25-2.446.81-4.213 2.082-5.52 2.461-2.54 5.71-2.851 7.146-2.864h.198c1.436.013 4.685.323 7.146 2.864zm-7.244 4.328c-.284 0-.613.016-.962.05-.123.447-.305.85-.57 1.108-1.05 1.023-2.316 1.18-2.994 1.18-.638 0-1.306-.13-1.851-.464-.516.165-1.012.403-1.044.996a65.882 65.882 0 00-.063 2.884l-.002.48c-.002.563-.005 1.126-.013 1.69.002.326.204.63.51.765 2.482 1.102 4.83 1.657 6.99 1.657 2.156 0 4.504-.555 6.985-1.657a.854.854 0 00.51-.766c.03-1.682.006-3.372-.076-5.053-.031-.596-.528-.83-1.046-.996-.546.333-1.212.464-1.85.464-.677 0-1.942-.157-2.993-1.18-.266-.258-.447-.661-.57-1.108-.32-.032-.64-.049-.96-.05zm-2.525 4.013c.539 0 .976.426.976.95v1.753c0 .525-.437.95-.976.95a.964.964 0 01-.976-.95v-1.752c0-.525.437-.951.976-.951zm5 0c.539 0 .976.426.976.95v1.753c0 .525-.437.95-.976.95a.964.964 0 01-.976-.95v-1.752c0-.525.437-.951.976-.951zM7.635 5.087c-1.05.102-1.935.438-2.385.906-.975 1.037-.765 3.668-.21 4.224.405.394 1.17.657 1.995.657h.09c.649-.013 1.785-.176 2.73-1.11.435-.41.705-1.433.675-2.47-.03-.834-.27-1.52-.63-1.813-.39-.336-1.275-.482-2.265-.394zm6.465.394c-.36.292-.6.98-.63 1.813-.03 1.037.24 2.06.675 2.47.968.957 2.136 1.104 2.776 1.11h.044c.825 0 1.59-.263 1.995-.657.555-.556.765-3.187-.21-4.224-.45-.468-1.335-.804-2.385-.906-.99-.088-1.875.058-2.265.394zM12 7.615c-.24 0-.525.015-.84.044.03.16.045.336.06.526l-.001.159a2.94 2.94 0 01-.014.25c.225-.022.425-.027.612-.028h.366c.187 0 .387.006.612.028-.015-.146-.015-.277-.015-.409.015-.19.03-.365.06-.526a9.29 9.29 0 00-.84-.044z"/></svg></span>
+<span class="docmd-action-item-text"><strong>Open in GitHub Copilot</strong><small>Continue with GitHub Copilot</small></span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<h1 class="docmd-focus-title">Installation</h1>
+<p>Three ways to use Mesh-NOW: as an ESP-IDF component (via the component manager or <code>EXTRA_COMPONENT_DIRS</code>), as a PlatformIO library, or by copying the source directly.</p>
 <div class="docmd-tabs">
-<div class="docmd-tabs-nav"><div class="docmd-tabs-nav-item active"><span>ESP-IDF Component</span></div><div class="docmd-tabs-nav-item "><span>PlatformIO</span></div><div class="docmd-tabs-nav-item "><span>Manual</span></div></div><div class="docmd-tabs-content"><div class="docmd-tab-pane active"><p>The recommended path is the ESP-IDF component manager. Add this to your project’s <code>idf_component.yml</code>:</p>
+<div class="docmd-tabs-nav"><div class="docmd-tabs-nav-item active" data-tab-label="esp-idf-component"><span>ESP-IDF Component</span></div><div class="docmd-tabs-nav-item " data-tab-label="platformio"><span>PlatformIO</span></div><div class="docmd-tabs-nav-item " data-tab-label="manual"><span>Manual</span></div></div><div class="docmd-tabs-content"><div class="docmd-tab-pane active"><p>The recommended path is the ESP-IDF component manager. Add this to your project’s <code>idf_component.yml</code>:</p>
 <pre class="hljs"><code class="language-yaml">dependencies<span class="hljs-operator">:</span>
   mesh_now<span class="hljs-operator">:</span>
     <span class="hljs-keyword">git</span><span class="hljs-operator">:</span> https<span class="hljs-operator">://</span>github.<span class="hljs-attr">com</span><span class="hljs-operator">/</span>NellowTCS<span class="hljs-operator">/</span>Mesh<span class="hljs-operator">-</span>NOW.<span class="hljs-keyword">git</span>
@@ -1305,431 +1228,358 @@
 <div class="docmd-container grid-item">
 <a href="../quickstart/" class="docmd-button">
 <svg class="lucide-icon icon-play button-icon" width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-play"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+class="lucide lucide-play"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
 >
-  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
 </svg>
 Quick Start</a></div>
 <div class="docmd-container grid-item">
 <a href="../concepts/" class="docmd-button">
 <svg class="lucide-icon icon-book button-icon" width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-book"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+class="lucide lucide-book"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
 >
-  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
 </svg>
 Core Concepts</a></div>
 <div class="docmd-container grid-item">
 <a href="../../guide/message-format/" class="docmd-button">
 <svg class="lucide-icon icon-file-text button-icon" width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-file-text"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+class="lucide lucide-file-text"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
 >
-  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
-  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-  <path d="M10 9H8" />
-  <path d="M16 13H8" />
-  <path d="M16 17H8" />
+<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+<path d="M14 2v5a1 1 0 0 0 1 1h5" />
+<path d="M10 9H8" />
+<path d="M16 13H8" />
+<path d="M16 17H8" />
 </svg>
 Message Format</a></div>
 </div>
-
-                
-                  <div class="page-navigation">
-                    
-                      <a href="../../getting-started/quickstart/" class="prev-page">
-                        
+<div class="page-navigation">
+<a href="../../getting-started/quickstart/" class="prev-page">
 <svg class="lucide-icon icon-arrow-left page-nav-icon" width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-arrow-left"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+class="lucide lucide-arrow-left"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
 >
-  <path d="m12 19-7-7 7-7" />
-  <path d="M19 12H5" />
+<path d="m12 19-7-7 7-7" />
+<path d="M19 12H5" />
 </svg>
-
-                        <span><small>Previous</small><strong>
-                            Quick Start
-                          </strong></span>
-                      </a>
-                    
-                    
-                      <a href="../../getting-started/concepts/" class="next-page">
-                        <span><small>Next</small>
-                          <strong>
-                            Core Concepts
-                          </strong></span>
-                        
+<span><small>Previous</small><strong>
+Quick Start
+</strong></span>
+</a>
+<a href="../../getting-started/concepts/" class="next-page">
+<span><small>Next</small>
+<strong>
+Core Concepts
+</strong></span>
 <svg class="lucide-icon icon-arrow-right page-nav-icon" width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-arrow-right"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+class="lucide lucide-arrow-right"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
 >
-  <path d="M5 12h14" />
-  <path d="m12 5 7 7-7 7" />
+<path d="M5 12h14" />
+<path d="m12 5 7 7-7 7" />
 </svg>
-
-                      </a>
-                    
-                  </div>
-                
-              </div>
-              
-              
-              <div class="toc-sidebar">
-                
-                
-                  
-
-
-  <div class="toc-container">
-    <h2 class="toc-title">On This Page<span class="mobile-view toc-menu-button float-right">
+</a>
+</div>
+</div>
+<div class="toc-sidebar">
+<div class="toc-container">
+<h2 class="toc-title">On This Page<span class="mobile-view toc-menu-button float-right">
 <svg class="lucide-icon icon-chevron-down " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-chevron-down"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+class="lucide lucide-chevron-down"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
 >
-  <path d="m6 9 6 6 6-6" />
+<path d="m6 9 6 6 6-6" />
 </svg>
 </span></h2>
-    <ul class="toc-list">
-      
-        <li class="toc-item toc-level-2">
-          <a href="#prerequisites" class="toc-link">Prerequisites</a>
-        </li>
-      
-        <li class="toc-item toc-level-3">
-          <a href="#prerequisites-install-esp-idf" class="toc-link">Install ESP-IDF</a>
-        </li>
-      
-        <li class="toc-item toc-level-3">
-          <a href="#prerequisites-verify" class="toc-link">Verify</a>
-        </li>
-      
-        <li class="toc-item toc-level-2">
-          <a href="#header-include" class="toc-link">Header Include</a>
-        </li>
-      
-        <li class="toc-item toc-level-2">
-          <a href="#next-steps" class="toc-link">Next Steps</a>
-        </li>
-      
-    </ul>
-  </div>
-
-                
-                
-              </div>
-              
-            </div>
-            <div class="page-footer-actions">
-              
-              
-                <span class="git-last-updated" data-timestamp="1789355239000">
-                  <svg class="git-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                  </svg>
-                  <span class="git-label">Last updated:</span>
-                  <span class="git-time" data-timestamp="1789355239000"></span>
-                  
-                  <div class="git-commit-tooltip" role="tooltip">
-                    <div class="git-tooltip-title">Recent commits</div>
-                    <ul class="git-commit-list">
-                      
-                        <li class="git-commit-item">
-                          <div class="git-commit-avatar" title="NellowTCS">
-                            
-                              <img src="https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&amp;s=64" alt="NellowTCS">
-                            
-                          </div>
-                          <div class="git-commit-details">
-                            <div class="git-commit-message" title="Add some scaffolding for publishing">Add some scaffolding for publishing</div>
-                            <div class="git-commit-meta">
-                              <span class="git-commit-author">NellowTCS</span>
-                              <span class="git-commit-date" data-timestamp="1789355239000"></span>
-                            </div>
-                          </div>
-                        </li>
-                      
-                        <li class="git-commit-item">
-                          <div class="git-commit-avatar" title="NellowTCS">
-                            
-                              <img src="https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&amp;s=64" alt="NellowTCS">
-                            
-                          </div>
-                          <div class="git-commit-details">
-                            <div class="git-commit-message" title="Docs">Docs</div>
-                            <div class="git-commit-meta">
-                              <span class="git-commit-author">NellowTCS</span>
-                              <span class="git-commit-date" data-timestamp="1789347041000"></span>
-                            </div>
-                          </div>
-                        </li>
-                      
-                        <li class="git-commit-item">
-                          <div class="git-commit-avatar" title="NellowTCS">
-                            
-                              <img src="https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&amp;s=64" alt="NellowTCS">
-                            
-                          </div>
-                          <div class="git-commit-details">
-                            <div class="git-commit-message" title="Restructure">Restructure</div>
-                            <div class="git-commit-meta">
-                              <span class="git-commit-author">NellowTCS</span>
-                              <span class="git-commit-date" data-timestamp="1789272756000"></span>
-                            </div>
-                          </div>
-                        </li>
-                      
-                        <li class="git-commit-item">
-                          <div class="git-commit-avatar" title="NellowTCS">
-                            
-                              <img src="https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&amp;s=64" alt="NellowTCS">
-                            
-                          </div>
-                          <div class="git-commit-details">
-                            <div class="git-commit-message" title="Docs and reorganization">Docs and reorganization</div>
-                            <div class="git-commit-meta">
-                              <span class="git-commit-author">NellowTCS</span>
-                              <span class="git-commit-date" data-timestamp="1787273188000"></span>
-                            </div>
-                          </div>
-                        </li>
-                      
-                    </ul>
-                  </div>
-                  
-                </span>
-              
-              <span class="git-spacer"></span>
-              
-                <a href="https://github.com/NellowTCS/Mesh-NOW/edit/main/Docs/docs/getting-started/installation.md" target="_blank" rel="noopener noreferrer" class="edit-link">
-                  
-<svg class="lucide-icon icon-pencil " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-  class="lucide lucide-pencil"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
-  <path d="m15 5 4 4" />
+<ul class="toc-list">
+<li class="toc-item toc-level-2">
+<a href="#prerequisites" class="toc-link">Prerequisites</a>
+</li>
+<li class="toc-item toc-level-3">
+<a href="#prerequisites-install-esp-idf" class="toc-link">Install ESP-IDF</a>
+</li>
+<li class="toc-item toc-level-3">
+<a href="#prerequisites-verify" class="toc-link">Verify</a>
+</li>
+<li class="toc-item toc-level-2">
+<a href="#header-include" class="toc-link">Header Include</a>
+</li>
+<li class="toc-item toc-level-2">
+<a href="#next-steps" class="toc-link">Next Steps</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="page-footer-actions">
+<span class="git-last-updated" data-timestamp="1789355239000">
+<svg class="git-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
 </svg>
-
-                  Edit this page
-                </a>
-              
-            </div>
-          </main>
-          
-
-
+<span class="git-label">Last updated:</span>
+<span class="git-time" data-timestamp="1789355239000"></span>
+<div class="git-commit-tooltip" role="tooltip">
+<div class="git-tooltip-title">Recent commits</div>
+<ul class="git-commit-list">
+<li class="git-commit-item">
+<div class="git-commit-avatar" title="NellowTCS">
+<img src="https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&amp;s=64" alt="NellowTCS">
+</div>
+<div class="git-commit-details">
+<div class="git-commit-message" title="Add some scaffolding for publishing">Add some scaffolding for publishing</div>
+<div class="git-commit-meta">
+<span class="git-commit-author">NellowTCS</span>
+<span class="git-commit-date" data-timestamp="1789355239000"></span>
+</div>
+</div>
+</li>
+<li class="git-commit-item">
+<div class="git-commit-avatar" title="NellowTCS">
+<img src="https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&amp;s=64" alt="NellowTCS">
+</div>
+<div class="git-commit-details">
+<div class="git-commit-message" title="Docs">Docs</div>
+<div class="git-commit-meta">
+<span class="git-commit-author">NellowTCS</span>
+<span class="git-commit-date" data-timestamp="1789347041000"></span>
+</div>
+</div>
+</li>
+<li class="git-commit-item">
+<div class="git-commit-avatar" title="NellowTCS">
+<img src="https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&amp;s=64" alt="NellowTCS">
+</div>
+<div class="git-commit-details">
+<div class="git-commit-message" title="Restructure">Restructure</div>
+<div class="git-commit-meta">
+<span class="git-commit-author">NellowTCS</span>
+<span class="git-commit-date" data-timestamp="1789272756000"></span>
+</div>
+</div>
+</li>
+<li class="git-commit-item">
+<div class="git-commit-avatar" title="NellowTCS">
+<img src="https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&amp;s=64" alt="NellowTCS">
+</div>
+<div class="git-commit-details">
+<div class="git-commit-message" title="Docs and reorganization">Docs and reorganization</div>
+<div class="git-commit-meta">
+<span class="git-commit-author">NellowTCS</span>
+<span class="git-commit-date" data-timestamp="1787273188000"></span>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</span>
+<span class="git-spacer"></span>
+<a href="https://github.com/NellowTCS/Mesh-NOW/edit/main/Docs/docs/getting-started/installation.md" target="_blank" rel="noopener noreferrer" class="edit-link">
+<svg class="lucide-icon icon-pencil " width="1em" height="1em" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-pencil"
+xmlns="http://www.w3.org/2000/svg"
+width="24"
+height="24"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+>
+<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+<path d="m15 5 4 4" />
+</svg>
+Edit this page
+</a>
+</div>
+</main>
 <footer class="footer-complete">
-  <div class="footer-complete-top">
-      <div class="footer-brand">
-          
-            <span class="footer-title">Mesh-NOW</span>
-          
-          
-            <p class="footer-desc">Lightweight mesh networking protocol for ESP32 using ESP-NOW.</p>
-          
-        </div>
-        
-          <div class="footer-columns">
-            
-              <div class="footer-column">
-                <span class="footer-column-title">Resources</span>
-                <ul>
-                  
-                    <li><a href="getting-started/quickstart/" >Getting Started</a></li>
-                  
-                    <li><a href="../../guide/message-format/" >Protocol Guide</a></li>
-                  
-                    <li><a href="../../api/" >API Reference</a></li>
-                  
-                </ul>
-              </div>
-            
-              <div class="footer-column">
-                <span class="footer-column-title">Community</span>
-                <ul>
-                  
-                    <li><a href="https://github.com/NellowTCS/Mesh-NOW" >GitHub</a></li>
-                  
-                    <li><a href="https://github.com/NellowTCS/Mesh-NOW/issues" >Issues</a></li>
-                  
-                    <li><a href="https://github.com/NellowTCS/Mesh-NOW/discussions" >Discussions</a></li>
-                  
-                </ul>
-              </div>
-            
-              <div class="footer-column">
-                <span class="footer-column-title">Web</span>
-                <ul>
-                  
-                    <li><a href="https://NellowTCS.github.io/Mesh-NOW/index.html" >Demo</a></li>
-                  
-                    <li><a href="https://NellowTCS.github.io/Mesh-NOW/flasher.html" >Web Installer</a></li>
-                  
-                </ul>
-              </div>
-            
-          </div>
-        
-      </div>
-      <div class="footer-complete-bottom">
-        <div class="user-footer">Built with <a href="https://docmd.io">docmd</a>. <a href="https://github.com/NellowTCS/Mesh-NOW">View on GitHub</a>.</div>
-        
-          <div class="branding-footer">
-            Built with <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"></path><path d="m18 15-2-2"></path><path d="m15 18-2-2"></path></svg> <a href="https://docmd.io" target="_blank" rel="noopener">docmd.</a>
-          </div>
-        
-      </div>
-  </footer>
-
-        </div>
-      </div>
-      
-      
-      <script>window.__DOCMD_VARIABLES__ = {"docmd":{"version":"0.10.3","buildTime":"2026-12-29T10:37:46.382Z","buildDate":"2026-12-29","buildYear":"2026","gitCommit":"9a88e27","gitBranch":"HEAD"},"DOCMD_VERSION":"0.10.3","BUILD_YEAR":"2026","BUILD_DATE":"2026-12-29","GIT_COMMIT":"9a88e27","GIT_BRANCH":"HEAD","git":{"commit":"9a88e27","branch":"HEAD"},"site":{"title":"Mesh-NOW","base":"/Mesh-NOW/docs/"},"page":{"title":"Installation","slug":"/Mesh-NOW/docs/getting-started/installation/","path":"getting-started/installation/index.html"},"frontmatter":{"title":"Installation","description":"Set up ESP-IDF and integrate the Mesh-NOW library into your project.","_git":{"lastUpdated":"2026-09-14T03:07:19.000Z","lastUpdatedTimestamp":1789355239000,"commits":[{"hash":"ae59aee04e6ce169826ada77fbf2f250fc5b3e36","shortHash":"ae59aee","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-14T03:07:19.000Z","timestamp":1789355239000,"message":"Add some scaffolding for publishing","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"65662bf2432aa8a852635bf47d98cf940e5b5476","shortHash":"65662bf","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-14T00:50:41.000Z","timestamp":1789347041000,"message":"Docs","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"9b947373d4a321313f187a26ebf25c237aec5ffe","shortHash":"9b94737","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-13T04:12:36.000Z","timestamp":1789272756000,"message":"Restructure","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"2aa5f34b696c8339d03ba865be442b274b3ea138","shortHash":"2aa5f34","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-08-21T00:46:28.000Z","timestamp":1787273188000,"message":"Docs and reorganization","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"}]}}};</script>
-      
-      <script src="../../assets/js/docmd-runtime.js?v=my8kobu2" defer></script>
-      <script src="../../assets/js/docmd-main.js?v=my8kobu2" defer></script>
-      <script src="../../assets/js/docmd-image-lightbox.js?v=my8kobu2" defer></script>
-<script src="../../assets/js/vendor/minisearch.js?v=my8kobu2" defer></script>
-<script src="../../assets/js/docmd-search.js?v=my8kobu2" defer></script>
-<script src="../../assets/js/docmd-git.js?v=my8kobu2" defer></script>
-<script src="../../assets/js/docmd-ai.js?v=my8kobu2" defer></script>
-
-  <!-- Search Modal (Injected by @docmd/plugin-search) -->
-  <div id="docmd-search-modal" class="docmd-search-modal" style="display: none;" data-semantic="true" data-show-confidence="true" data-show-filters="true"
-       data-search-placeholder="Search documentation..."
-       data-search-no-results="No results found."
-       data-search-error="Failed to load search index."
-       data-search-offline="Search requires a web server. Open this site via http://localhost instead of file:// to enable search."
-       data-search-offline-build="Search is disabled because these docs were built with the --offline flag. Rebuild the site without the flag to enable search."
-       data-search-initial="Type to start searching..."
-       data-search-navigate="to navigate"
-       data-search-escape="to close">
-      <div class="docmd-search-box">
-          <div class="docmd-search-header">
-              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon icon-search"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-              <input type="text" id="docmd-search-input" placeholder="Search documentation..." autocomplete="off" spellcheck="false">
-              <button onclick="window.closeDocmdSearch()" class="docmd-search-close" aria-label="Close search">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon icon-x"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
-              </button>
-          </div>
-          <div id="docmd-search-results" class="docmd-search-results"></div>
-          <div class="docmd-search-footer">
-              <span><kbd class="docmd-kbd">↑</kbd> <kbd class="docmd-kbd">↓</kbd> to navigate</span>
-              <span><kbd class="docmd-kbd">ESC</kbd> to close</span>
-          </div>
-      </div>
-  </div>
-
-    <script>
+<div class="footer-complete-top">
+<div class="footer-brand">
+<span class="footer-title">Mesh-NOW</span>
+<p class="footer-desc">Lightweight mesh networking protocol for ESP32 using ESP-NOW.</p>
+</div>
+<div class="footer-columns">
+<div class="footer-column">
+<span class="footer-column-title">Resources</span>
+<ul>
+<li><a href="getting-started/quickstart/" >Getting Started</a></li>
+<li><a href="../../guide/message-format/" >Protocol Guide</a></li>
+<li><a href="../../api/" >API Reference</a></li>
+</ul>
+</div>
+<div class="footer-column">
+<span class="footer-column-title">Community</span>
+<ul>
+<li><a href="https://github.com/NellowTCS/Mesh-NOW" >GitHub</a></li>
+<li><a href="https://github.com/NellowTCS/Mesh-NOW/issues" >Issues</a></li>
+<li><a href="https://github.com/NellowTCS/Mesh-NOW/discussions" >Discussions</a></li>
+</ul>
+</div>
+<div class="footer-column">
+<span class="footer-column-title">Web</span>
+<ul>
+<li><a href="https://NellowTCS.github.io/Mesh-NOW/index.html" >Demo</a></li>
+<li><a href="https://NellowTCS.github.io/Mesh-NOW/flasher.html" >Web Installer</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="footer-complete-bottom">
+<div class="user-footer">Built with <a href="https://docmd.io">docmd</a>. <a href="https://github.com/NellowTCS/Mesh-NOW">View on GitHub</a>.</div>
+<div class="footer-meta-right">
+<nav class="footer-output-links" aria-label="Machine-readable outputs">
+<a href="/Mesh-NOW/docs/llms.txt" class="footer-output-link" target="_blank" rel="noopener" data-spa-ignore>llms.txt</a>
+<a href="/Mesh-NOW/docs/okf/okf.yaml" class="footer-output-link" target="_blank" rel="noopener" data-spa-ignore>OKF</a>
+<a href="/Mesh-NOW/docs/sitemap.xml" class="footer-output-link" target="_blank" rel="noopener" data-spa-ignore>Sitemap</a>
+</nav>
+<div class="branding-footer">
+Built with <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"></path><path d="m18 15-2-2"></path><path d="m15 18-2-2"></path></svg> <a href="https://docmd.io" target="_blank" rel="noopener">docmd</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</div>
+<script>window.__DOCMD_VARIABLES__ = {"docmd":{"version":"0.11.0","buildTime":"2026-12-29T10:45:24.558Z","buildDate":"2026-12-29","buildYear":"2026","gitCommit":"cbb78f6","gitBranch":"HEAD"},"DOCMD_VERSION":"0.11.0","BUILD_YEAR":"2026","BUILD_DATE":"2026-12-29","GIT_COMMIT":"cbb78f6","GIT_BRANCH":"HEAD","git":{"commit":"cbb78f6","branch":"HEAD"},"site":{"title":"Mesh-NOW","base":"/Mesh-NOW/docs/"},"page":{"title":"Installation","slug":"/Mesh-NOW/docs/getting-started/installation/","path":"getting-started/installation/index.html"},"frontmatter":{"title":"Installation","description":"Set up ESP-IDF and integrate the Mesh-NOW library into your project.","_git":{"lastUpdated":"2026-09-14T03:07:19.000Z","lastUpdatedTimestamp":1789355239000,"commits":[{"hash":"ae59aee04e6ce169826ada77fbf2f250fc5b3e36","shortHash":"ae59aee","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-14T03:07:19.000Z","timestamp":1789355239000,"message":"Add some scaffolding for publishing","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"65662bf2432aa8a852635bf47d98cf940e5b5476","shortHash":"65662bf","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-14T00:50:41.000Z","timestamp":1789347041000,"message":"Docs","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"9b947373d4a321313f187a26ebf25c237aec5ffe","shortHash":"9b94737","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-09-13T04:12:36.000Z","timestamp":1789272756000,"message":"Restructure","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"},{"hash":"2aa5f34b696c8339d03ba865be442b274b3ea138","shortHash":"2aa5f34","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-08-21T00:46:28.000Z","timestamp":1787273188000,"message":"Docs and reorganization","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"}]}}};</script>
+<script src="../../assets/js/docmd-runtime.js?v=my8ky5c4" defer></script>
+<script src="../../assets/js/docmd-main.js?v=my8ky5c4" defer></script>
+<script src="../../assets/js/docmd-search.js?v=my8ky5c4" defer></script>
+<script src="../../assets/js/docmd-git.js?v=my8ky5c4" defer></script>
+<!-- Search Modal (Injected by @docmd/plugin-search) -->
+<div id="docmd-search-modal" class="docmd-search-modal" style="display: none;" data-semantic="true" data-show-confidence="true" data-show-filters="true"
+data-search-placeholder="Search documentation..."
+data-search-no-results="No results found."
+data-search-error="Failed to load search index."
+data-search-offline="Search requires a web server. Open this site via http://localhost instead of file:// to enable search."
+data-search-offline-build="Search is disabled because these docs were built with the --offline flag. Rebuild the site without the flag to enable search."
+data-search-initial="Type to start searching..."
+data-search-navigate="to navigate"
+data-search-escape="to close">
+<div class="docmd-search-box">
+<div class="docmd-search-header">
+<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon icon-search"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+<input type="text" id="docmd-search-input" placeholder="Search documentation..." autocomplete="off" spellcheck="false">
+<button onclick="window.closeDocmdSearch()" class="docmd-search-close" aria-label="Close search">
+<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon icon-x"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+</button>
+</div>
+<div id="docmd-search-results" class="docmd-search-results"></div>
+<div class="docmd-search-footer">
+<span><kbd class="docmd-kbd">↑</kbd> <kbd class="docmd-kbd">↓</kbd> to navigate</span>
+<span><kbd class="docmd-kbd">ESC</kbd> to close</span>
+</div>
+</div>
+</div>
+<script>
       (function() {
         var searchDebounceTimer;
+        function trackEvent(name, props) {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', name, props);
+          }
+          if (typeof window.plausible === 'function') {
+            window.plausible(name, { props: props });
+          }
+          if (window.umami && typeof window.umami.track === 'function') {
+            window.umami.track(name, props);
+          }
+          if (window.posthog && typeof window.posthog.capture === 'function') {
+            window.posthog.capture(name, props);
+          }
+        }
 
         document.addEventListener('click', function(e) {
           var link = e.target.closest('a');
-          if (!link || !window.gtag) return;
-          
+          if (!link) return;
+
           var url = link.href;
           var hostname = window.location.hostname;
           var isExternal = link.hostname && link.hostname !== hostname;
-          var isDownload = link.hasAttribute('download') || url.match(/\.(pdf|zip|tar|gz|exe|pkg)$/i);
-          
+          var isDownload = link.hasAttribute('download') || /\.(pdf|zip|tar|gz|exe|pkg)$/i.test(url);
+
           if (isExternal) {
-            gtag('event', 'click_external', { 'url': url, 'link_text': link.innerText.trim() });
+            trackEvent('click_external', { url: url, link_text: (link.innerText || '').trim() });
           } else if (isDownload) {
-            gtag('event', 'download', { 'file_name': url.split('/').pop(), 'url': url });
+            trackEvent('download', { file_name: url.split('/').pop(), url: url });
           }
 
-          // TOC tracking
           if (link.classList.contains('toc-link')) {
-            gtag('event', 'toc_click', { 'target_id': link.getAttribute('href'), 'title': link.innerText.trim() });
+            trackEvent('toc_click', { target_id: link.getAttribute('href'), title: (link.innerText || '').trim() });
           }
 
-          // Permalink tracking
           if (link.classList.contains('heading-anchor')) {
-            gtag('event', 'permalink_click', { 'url': url });
+            trackEvent('permalink_click', { url: url });
           }
         });
 
         
-        // Search Keyword Tracking
         document.addEventListener('input', function(e) {
-          if (e.target.id === 'docmd-search-input' && window.gtag) {
-            var query = e.target.value.trim();
+          if (e.target && e.target.id === 'docmd-search-input') {
+            var query = (e.target.value || '').trim();
             if (query.length < 3) return;
-            
             clearTimeout(searchDebounceTimer);
             searchDebounceTimer = setTimeout(function() {
-              gtag('event', 'search', { 'search_term': query });
+              trackEvent('search', { search_term: query });
             }, 1000);
           }
         });
         
       })();
     </script>
-
 <script>window.__git_config={"repo":"https://github.com/NellowTCS/Mesh-NOW/edit/main/","branch":"main","editLink":true,"lastUpdated":true,"commitHistory":true,"maxCommits":5,"dateFormat":"relative"};window.__git_i18n={"lastUpdated":"Last updated","recentCommits":"Recent commits","viewCommitHistory":"View commit history","editOnGitHub":"Edit on GitHub","editOnGitLab":"Edit on GitLab","editOnBitbucket":"Edit on Bitbucket","editThisPage":"Edit this page","justNow":"just now","minutesAgo":"{n}m ago","hoursAgo":"{n}h ago","daysAgo":"{n}d ago"}</script>
-<div id="docmd-ai-root"></div><script>window.__docmd_ai_config={"endpoint":"","cloud":{},"captcha":true,"position":"bottom-center","siteTitle":"Mesh-NOW","siteBase":"/Mesh-NOW/docs/","siteUrl":"https://nellowtcs.me/Mesh-NOW/docs","versions":null,"i18n":null,"navigation":[{"title":"Home","path":"/","icon":"home"},{"title":"Getting Started","icon":"rocket","collapsible":false,"children":[{"title":"Quick Start","path":"/getting-started/quickstart/","icon":"play"},{"title":"Installation","path":"/getting-started/installation/","icon":"download"},{"title":"Core Concepts","path":"/getting-started/concepts/","icon":"book"}]},{"title":"Guide","icon":"book-open","collapsible":false,"children":[{"title":"Message Format","path":"/guide/message-format/","icon":"file-text"},{"title":"Peer Discovery","path":"/guide/peer-discovery/","icon":"search"},{"title":"Routing","path":"/guide/routing/","icon":"radio"},{"title":"Groups","path":"/guide/groups/","icon":"users"},{"title":"Encryption","path":"/guide/encryption/","icon":"lock"},{"title":"Security","path":"/guide/security/","icon":"shield"},{"title":"Reliability","path":"/guide/reliability/","icon":"refresh-cw"},{"title":"Configuration","path":"/guide/configuration/","icon":"settings"}]},{"title":"API Reference","icon":"code","collapsible":false,"children":[{"title":"Mesh NOW API","path":"/api/","icon":"box"},{"title":"Message Queue","path":"/api/message-queue/","icon":"layers"}]},{"title":"Protocol","icon":"file-code","collapsible":false,"children":[{"title":"Wire Format","path":"/protocol/wire-format/","icon":"hash"},{"title":"State Machine","path":"/protocol/state-machine/","icon":"cpu"}]},{"title":"GitHub","path":"https://github.com/NellowTCS/Mesh-NOW","icon":"github","external":true},{"title":"Demo","path":"https://NellowTCS.github.io/Mesh-NOW/index.html","icon":"monitor","external":true},{"title":"Web Flasher","path":"https://NellowTCS.github.io/Mesh-NOW/flasher.html","icon":"download","external":true}],"searchCapabilities":{"keyword":true,"semantic":true},"isWorkspace":false,"workspaceProjects":[],"messageActions":false,"fetchExternalUrls":false,"contextLimit":5};</script>
-      
-      
-      
-  </body>
+</body>
 </html>

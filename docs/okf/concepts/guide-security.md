@@ -7,7 +7,7 @@ path: /guide/security/
 updated: 2026-12-29
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-29T10:37:57.605Z"
+  generated_at: "2026-12-29T10:45:31.943Z"
 ---
 ---
 title: "Security"
