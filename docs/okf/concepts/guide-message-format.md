@@ -4,10 +4,10 @@ title: "Message Format"
 description: "The mesh_message_t structure, message types, flags, and fields."
 source: "https://nellowtcs.me/Mesh-NOW/docs/guide/message-format/"
 path: /guide/message-format/
-updated: 2026-12-29
+updated: 2026-12-31
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-29T10:52:32.819Z"
+  generated_at: "2026-12-31T10:21:41.612Z"
 ---
 ---
 title: "Message Format"

@@ -4,10 +4,10 @@ title: Security
 description: "What Mesh-NOW encryption protects and what it does not."
 source: "https://nellowtcs.me/Mesh-NOW/docs/guide/security/"
 path: /guide/security/
-updated: 2026-12-29
+updated: 2026-12-31
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-29T10:52:32.819Z"
+  generated_at: "2026-12-31T10:21:41.613Z"
 ---
 ---
 title: "Security"

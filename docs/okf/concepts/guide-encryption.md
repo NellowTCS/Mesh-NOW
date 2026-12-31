@@ -4,10 +4,10 @@ title: Encryption
 description: "AES-128-GCM payload encryption with per-message nonces."
 source: "https://nellowtcs.me/Mesh-NOW/docs/guide/encryption/"
 path: /guide/encryption/
-updated: 2026-12-29
+updated: 2026-12-31
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-29T10:52:32.819Z"
+  generated_at: "2026-12-31T10:21:41.612Z"
 ---
 ---
 title: "Encryption"

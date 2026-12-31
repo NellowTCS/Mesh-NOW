@@ -1,5 +1,5 @@
 /*!
- * docmd (v0.11.0)
+ * docmd (v0.11.2)
  * Copyright (c) 2025-present docmd.io
  * License: MIT
  */
