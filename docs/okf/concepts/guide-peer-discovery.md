@@ -4,10 +4,10 @@ title: "Peer Discovery"
 description: "How nodes find each other using beacons and maintain the peer table."
 source: "https://nellowtcs.me/Mesh-NOW/docs/guide/peer-discovery/"
 path: /guide/peer-discovery/
-updated: 2026-12-31
+updated: 2027-01-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-31T10:32:12.172Z"
+  generated_at: "2027-01-01T15:26:18.978Z"
 ---
 ---
 title: "Peer Discovery"
